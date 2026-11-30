@@ -9,6 +9,7 @@
     <p role="status" class="outpost-message"></p><section class="outpost-body"></section>`;
   document.body.append(dialog);
   const entry = document.createElement('button');
+  entry.id = 'outpostEntry';
   entry.className = 'home-nav-card reinforcement-entry';
   entry.innerHTML = '<i aria-hidden="true">⌖</i><span><b>전초기지</b><small>파견 · 수집 도감</small></span>';
   document.getElementById('homeNavItems').append(entry);

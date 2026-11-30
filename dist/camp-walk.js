@@ -2,11 +2,29 @@
   'use strict';
   const crew = document.getElementById('homeCrew');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const paths = [
-    [[.33,.57],[.43,.62],[.53,.64],[.62,.58],[.65,.47],[.57,.45],[.45,.48],[.36,.49]],
-    [[.34,.65],[.43,.69],[.55,.68],[.65,.66],[.63,.59],[.52,.61],[.42,.59],[.37,.61]],
-    [[.31,.49],[.37,.42],[.48,.35],[.55,.34],[.65,.39],[.62,.47],[.49,.51],[.39,.53]]
+  const buildings = [
+    {id:'market',name:'파도 시장',icon:'🛍',task:'장 보는 중',sign:[.525,.285],door:[.50,.325],menu:'shopEntry'},
+    {id:'forge',name:'황동 공방',icon:'🔨',task:'장비 손질 중',sign:[.277,.586],door:[.328,.592],menu:'upgradeEntry'},
+    {id:'lookout',name:'별바람 관측소',icon:'🔭',task:'하늘 관측 중',sign:[.281,.327],door:[.316,.366],menu:'missionEntry'},
+    {id:'mill',name:'새싹 풍차',icon:'🌾',task:'곡식 나르는 중',sign:[.715,.317],door:[.655,.375],menu:'partyEntry'},
+    {id:'dock',name:'산호 선착장',icon:'⚓',task:'보급 상자 옮기는 중',sign:[.726,.507],door:[.666,.548],menu:'outpostEntry'}
   ];
+  const visitTime = 12, workStart = 5;
+  const plaza = [.49,.48];
+  const app=document.getElementById('app');
+  const signs=document.createElement('div');
+  signs.className='village-signs';
+  signs.setAttribute('aria-label','웜 마을 건물');
+  document.querySelector('.home-showcase').append(signs);
+  const markers=buildings.map(building=>{
+    const button=document.createElement('button');
+    button.type='button'; button.className='village-sign';
+    button.dataset.building=building.id;
+    button.textContent=building.name;
+    button.onclick=()=>document.getElementById(building.menu)?.click();
+    signs.append(button);
+    return button;
+  });
   let walkers = [], last = 0;
   function populate() {
     let wallet;
@@ -26,9 +44,12 @@
       const name=document.createElement('b');
       name.textContent=hero.name;
       label.append(name);
-      slot.append(art,label);
+      const activity=document.createElement('i');
+      activity.className='village-activity';
+      activity.hidden=true;
+      slot.append(art,label,activity);
       crew.append(slot);
-      return {slot,art,path:paths[index%paths.length],offset:index/owned.length,hold:0};
+      return {slot,art,activity,hero,index,hold:0,activityKey:''};
     });
     crew.dataset.dense = String(owned.length>8);
     place(performance.now());
@@ -36,18 +57,38 @@
 
   function place(now) {
     const bounds=crew.getBoundingClientRect();
-    const stage=document.getElementById('app').getBoundingClientRect();
+    const stage=app.getBoundingClientRect();
     if (!bounds.width || !bounds.height) return;
+    const position=(node,x,y)=>{
+      node.style.left=`${stage.left + stage.width*x - bounds.left}px`;
+      node.style.top=`${stage.top + stage.height*y - bounds.top}px`;
+    };
+    markers.forEach((node,index)=>position(node,...buildings[index].sign));
     for (const w of walkers) {
       if (!w.slot.isConnected || now<w.hold) continue;
-      const f=((reduce.matches?0:now/54000)+w.offset)%1*w.path.length;
-      const i=Math.floor(f), t=f-i;
-      const here=w.path[i], next=w.path[(i+1)%w.path.length];
-      const x=here[0]+(next[0]-here[0])*t, y=here[1]+(next[1]-here[1])*t;
-      w.slot.style.left=`${stage.left + stage.width*x - bounds.left}px`;
-      w.slot.style.top=`${stage.top + stage.height*y - bounds.top}px`;
+      const cycle=(reduce.matches?0:now/1000)+4+w.index*.53;
+      const shift=Math.floor(cycle/visitTime);
+      const building=buildings[(shift+w.index)%buildings.length];
+      const previous=buildings[(shift+w.index+buildings.length-1)%buildings.length];
+      const elapsed=reduce.matches?workStart:cycle%visitTime;
+      const working=elapsed>=workStart;
+      const atHub=elapsed<workStart/2;
+      const here=atHub?previous.door:plaza;
+      const next=atHub?plaza:building.door;
+      const t=working?1:(elapsed%(workStart/2))/(workStart/2);
+      const lane=(Math.floor(w.index/buildings.length)%4-1.5)*.019;
+      const x=here[0]+(next[0]-here[0])*t+lane, y=here[1]+(next[1]-here[1])*t+(w.index%3-1)*.012;
+      position(w.slot,x,y);
       w.slot.style.zIndex=String(Math.round(y*100));
       w.art.style.setProperty('--camp-facing',next[0]>=here[0]?'1':'-1');
+      const activityKey=working?building.id:'';
+      if(w.activityKey!==activityKey){
+        w.activityKey=activityKey;
+        w.slot.dataset.job=activityKey;
+        w.activity.hidden=!working;
+        w.activity.textContent=working?`${building.icon} ${building.task}`:'';
+        w.slot.setAttribute('aria-label',working?`${w.hero.name} · ${building.name}에서 ${building.task}`:`${w.hero.name} 이동 중 · 인사하기`);
+      }
     }
   }
   function tick(now) {

@@ -23,3 +23,23 @@ body.camp-walk #lobby .map-window {display:none;}
 body.camp-walk #lobby #campaignOpen {font-size:clamp(17px,6dvh,30px);}
 body.camp-walk #lobby #patchNotesEntry {bottom:auto;top:5px;right:0;pointer-events:auto;z-index:110;}
 body.camp-walk #lobby #heroInteractionStatus {left:25%;right:31%;bottom:3px;font-size:clamp(8px,2.3dvh,12px);}
+.village-signs{position:absolute;inset:0;pointer-events:none;z-index:95}
+.village-sign{position:absolute;translate:-50% -50%;pointer-events:auto;white-space:nowrap;border:1px solid #ffd890;border-radius:7px;padding:3px 7px;color:#fff6d7;background:linear-gradient(#415b50,#203d39);font-size:clamp(9px,2.8dvh,15px);font-weight:800;box-shadow:0 2px 0 #173134,0 4px 9px #16312d6b}
+.village-sign:active{translate:-50% -43%}
+.village-activity[hidden]{display:none!important}
+.village-activity{position:absolute;left:50%;bottom:0;translate:-50% 35%;white-space:nowrap;padding:2px 5px;border-radius:5px;background:#fff1ce;color:#3c3939;font-size:clamp(8px,2.5dvh,12px);line-height:1.3;font-style:normal;font-weight:800;pointer-events:none;box-shadow:0 2px 4px #21362f88}
+.camp-walker[data-pose] .village-activity,.camp-walker:focus-visible .village-activity{visibility:hidden}
+.camp-walker:is([data-job=market],[data-job=mill],[data-job=dock]) .village-activity{animation:villageCarry 1.1s ease-in-out infinite alternate}
+.camp-walker[data-job=forge] .village-activity{animation:villageStrike .6s ease-in-out infinite alternate}
+.camp-walker[data-job=lookout] .village-activity{animation:villageStudy 2s ease-in-out infinite alternate}
+.camp-walker[data-job=forge]:not([data-pose]) canvas{animation:villageHammer .62s ease-in-out infinite alternate}
+.camp-walker[data-job=lookout]:not([data-pose]) canvas{animation:villageLook 2.2s ease-in-out infinite alternate}
+.camp-walker:is([data-job=mill],[data-job=dock]):not([data-pose]) canvas{animation:villageHaul 1.25s ease-in-out infinite alternate}
+.camp-walker[data-job=market]:not([data-pose]) canvas{animation:villageLook 1.45s ease-in-out infinite alternate-reverse}
+@keyframes villageHammer{to{rotate:-10deg;translate:0 -3px}}
+@keyframes villageLook{to{rotate:7deg;translate:2px 0}}
+@keyframes villageHaul{to{translate:5px -3px}}
+@keyframes villageCarry{to{transform:translateY(-3px)}}
+@keyframes villageStrike{to{transform:rotate(-5deg)}}
+@keyframes villageStudy{to{box-shadow:0 0 8px #fff7ab}}
+@media(prefers-reduced-motion:reduce){.camp-walker :is(.village-activity,canvas){animation:none!important}}
