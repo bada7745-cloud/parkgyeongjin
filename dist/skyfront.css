@@ -1,0 +1,56 @@
+body.skyfront { --command-ink:#dcebea; --command-bg:#101e2a; --command-accent:#c9f27e; --command-edge:#6a99a773; }
+body.skyfront:not(.playing) #heroBackdrop {
+  background-image:linear-gradient(90deg,#08121cce,#0c192232 49%,#08121cc7),var(--lobby-scene-image,url('lobby-night.webp'));
+}
+body.skyfront:not(.playing) #top { border-bottom:1px solid #87b6bd40; background:#0a1724b3; }
+body.skyfront #lobby .home-layout { gap:clamp(12px,2vw,26px); }
+body.skyfront #lobby .home-layout .home-showcase {
+  background-image:linear-gradient(0deg,#0a1728e6,transparent 65%);
+  border:1px solid #a4c8ca66; border-radius:12px; box-shadow:0 14px 32px #07111c55;
+}
+body.skyfront #lobby .home-title { text-align:left; padding:0 18px; }
+body.skyfront #lobby .home-title h1 { color:#f5ffe3!important; letter-spacing:-.08em!important; }
+body.skyfront #lobby .home-title h1 span { margin:7px 0 0; }
+body.skyfront #lobby .home-kicker { color:#d4fa9d; letter-spacing:.25em; }
+body.skyfront #lobby .home-worm-slot { background:linear-gradient(0deg,#122c3ee8,transparent); border-radius:9px; border-bottom:2px solid #a7e6b89c; }
+body.skyfront #lobby .home-nav-card, body.skyfront #lobby .expedition-card {
+  background:linear-gradient(155deg,#263f4ef5,#10202ff5)!important;
+  border:1px solid var(--command-edge); border-radius:9px; box-shadow:0 4px 0 #081523,0 8px 17px #080e195c;
+}
+body.skyfront #lobby .home-nav-card b, body.skyfront #lobby .home-nav-card i { color:var(--command-ink)!important; }
+body.skyfront #lobby .reinforcement-entry { border-color:#bcdf7da0; }
+body.skyfront #lobby .reinforcement-entry i { color:var(--command-accent)!important; }
+body.skyfront #lobby .home-nav-card:active { transform:translateY(2px); }
+body.skyfront #lobby #homeSmallLinks button { background:#101f2ce8; border-color:#84a4a180; border-radius:7px; min-height:38px; }
+body.skyfront #lobby #patchNotesEntry { position:absolute; right:9px; top:9px; z-index:6; min-height:36px; padding:6px 9px; color:#e9ffc7; background:#142c42ec; border:1px solid #b9de8c80; border-radius:6px; font-size:11px; }
+body.skyfront #lobby .home-worm-slot canvas { transform:scale(1.1); transform-origin:center 75%; }
+@media (min-width:701px) { body.skyfront #lobby .home-showcase { min-height:310px; } }
+@media (orientation:landscape) and (max-width:700px) { body.skyfront #lobby #patchNotesEntry { top:auto; bottom:19px; min-height:27px; font-size:9px; } }
+body.skyfront #lobby #campaignOpen { background:linear-gradient(#dbf9a4,#afd866); color:#1b371e; border:1px solid #edffbe; border-radius:8px; box-shadow:0 4px 0 #567635; text-shadow:none; }
+body.skyfront #lobby .map-window { background:linear-gradient(0deg,#102935a8,transparent),var(--lobby-scene-image,url('lobby-night.webp')) center/cover; border-radius:7px; border:1px solid var(--command-edge); }
+body.skyfront #lobby .map-window:is(div) :is(.map-cloud,.map-island,.map-pin) { display:none; }
+body.skyfront #lobby #homeBriefing { background:#102332e6; border-radius:9px; }
+body.skyfront #lobby #heroInteractionStatus { color:#d1eebc; background:transparent; }
+body.skyfront #lobby .crew-caption { display:none; }
+body.skyfront .role-shell { background:#172b3b; color:var(--command-ink); border-color:#567683; }
+body.skyfront #metaLayer { background:#101e2a; }
+body.skyfront .role-shell :is(h2,h3,.meta-card p,.meta-note,.meta-card small,#roleFooter) { color:var(--command-ink); text-shadow:none; }
+body.skyfront .role-shell .meta-card { background:linear-gradient(#294251,#1d3143); border:1px solid #698894; border-radius:10px; box-shadow:none; }
+body.skyfront .role-shell #roleFooter { background:#142333; }
+#skyPatch { color:#e7f1e5; background:#172b3c; width:min(560px,calc(100% - 28px)); max-height:85dvh; overflow:auto; padding:22px; border:1px solid #75a2ac; border-radius:12px; box-shadow:0 22px 70px #0009; }
+#skyPatch::backdrop { background:#07121bd6; }
+#skyPatch header { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+#skyPatch h2,#skyPatch h3 { margin:8px 0; }
+#skyPatch article { border-top:1px solid #789fa45c; margin-top:16px; padding:15px 0 0; }
+#skyPatch small { color:#c9f27e; font-weight:800; }
+#skyPatch :is(li,p) { font-size:13px; line-height:1.8; }
+#skyPatch ul { padding-left:19px; }
+#skyPatch button { padding:8px 15px; min-height:40px; background:#c9f27e; color:#182e22; font-weight:800; border-radius:6px; }
+#app .sky-loading { position:absolute; inset:0; z-index:200; display:grid; place-items:center; color:#f3ffe2; background:linear-gradient(90deg,#081624ed,#101a2d58),url('hero-cover.jpg') center/cover; text-align:left; }
+#app .sky-loading[hidden] { display:none; }
+#app .sky-loading>div { width:min(520px,88%); margin:0 auto; padding:22px; background:#0d1c2bcd; border-left:4px solid #c9f27e; }
+#app .sky-loading :is(span,b) { font-size:12px; letter-spacing:.12em; color:#ddf8c1; margin:0; display:block; }
+#app .sky-loading strong { display:block; font-size:clamp(30px,7vw,58px); line-height:1.17; margin:8px 0 12px; letter-spacing:-.06em; }
+#app .sky-loading i { display:block; height:3px; margin-top:14px; background:linear-gradient(90deg,#8edfcd,#c9f27e,#8edfcd); background-size:200% 100%; animation:skyLoad .8s linear infinite; }
+@keyframes skyLoad { to { background-position:200% 0; } }
+@media (prefers-reduced-motion:reduce) { #app .sky-loading i { animation:none; } }

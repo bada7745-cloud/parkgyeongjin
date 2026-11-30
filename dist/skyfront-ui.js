@@ -1,0 +1,144 @@
+(function () {
+  'use strict';
+  const C = Critters;
+  const R = CritterRenderer.prototype;
+  const $ = id => document.getElementById(id);
+  const prism = C.WEAPONS.findIndex(w => w.id === 'prism');
+  const colors = ['#91e5e5', '#62f4c6', '#85caff', '#bd9bff', '#ffce7e'];
+
+  function evolution(k, x, y, scale, level, aurora, time = 0) {
+    if (!level && !aurora) return;
+    k.save();
+    k.translate(x, y);
+    k.scale(scale, scale);
+    const color = colors[Math.max(0, level - 1)];
+    if (level >= 2) {
+      k.globalCompositeOperation = 'destination-over';
+      const glow = k.createRadialGradient(0, -18, 8, 0, -18, 51);
+      glow.addColorStop(0, color + 'c0');
+      glow.addColorStop(1, color + '00');
+      // The battle canvas already has an opaque background.
+      if (k.canvas.id === 'scene') k.globalCompositeOperation = 'source-over';
+      k.strokeStyle = color + 'a0';
+      k.lineWidth = level >= 4 ? 2.5 : 1.4;
+      k.beginPath();
+      k.ellipse(0, 9, 33 + level, 8, -.12, 0, Math.PI * 2);
+      k.stroke();
+      if (k.globalCompositeOperation === 'destination-over') {
+        k.fillStyle = glow;
+        k.fillRect(-53, -71, 106, 106);
+      }
+      k.globalCompositeOperation = 'source-over';
+    }
+    k.fillStyle = color;
+    k.strokeStyle = '#234260';
+    k.lineWidth = 1.5;
+    for (let i = 0; i < Math.min(3, Math.max(1, level)); i++) {
+      const offset = (i - (Math.min(3, Math.max(1, level)) - 1) / 2) * 10;
+      k.beginPath();
+      k.moveTo(offset, -48 - (aurora ? 8 : 0));
+      k.lineTo(offset + 5, -37);
+      k.lineTo(offset, -32);
+      k.lineTo(offset - 5, -37);
+      k.closePath(); k.fill(); k.stroke();
+    }
+    if (level >= 3) {
+      for (let i = 0; i < level; i++) {
+        const angle = time * .9 + i * Math.PI * 2 / level;
+        const px = Math.cos(angle) * (30 + level * 2);
+        const py = -20 + Math.sin(angle) * 25;
+        k.fillRect(px - 1, py - 3, 2, 6);
+        k.fillRect(px - 3, py - 1, 6, 2);
+      }
+    }
+    k.restore();
+  }
+
+  const portrait = C.drawHeroPortrait;
+  C.drawHeroPortrait = function (k, hero, width = 160, height = 110, level = 0) {
+    portrait(k, hero, width, height);
+    evolution(k, width * .51, height * .68 + 5, Math.min(width / 150, height / 125), level, hero.id === 'aurora');
+  };
+  const drawWorm = R.worm;
+  R.worm = function (k, worm, scale = 1, labels = false) {
+    drawWorm.call(this, k, worm, scale, labels);
+    evolution(k, worm.x, worm.y + 6, scale * (worm.isBoss ? worm.bossScale : 1), worm.upgradeLevel || 0,
+      worm.character === 'aurora', this.reduced || this.game.paused ? 0 : this.game.elapsed);
+  };
+
+  function crystal(k, x, y, size, angle = 0) {
+    k.save(); k.translate(x, y); k.rotate(angle); k.scale(size, size);
+    const glass = k.createLinearGradient(-1, -1, 1, 1);
+    glass.addColorStop(0, '#f3ffe6'); glass.addColorStop(.45, '#77e5df'); glass.addColorStop(1, '#4561ba');
+    k.fillStyle = glass; k.strokeStyle = '#173748'; k.lineWidth = .09;
+    k.beginPath(); k.moveTo(-1, 0); k.lineTo(-.35, -.75); k.lineTo(.55, -.66);
+    k.lineTo(1, 0); k.lineTo(.55, .66); k.lineTo(-.35, .75); k.closePath(); k.fill(); k.stroke();
+    k.strokeStyle = '#eeffde'; k.beginPath(); k.moveTo(-.7, 0); k.lineTo(.56, -.66); k.lineTo(.45, .4); k.stroke();
+    k.restore();
+  }
+  const held = R.weapon;
+  R.weapon = function(k,id,x,y,s=1) {
+    if(id === prism) return crystal(k,x,y,19*s);
+    return held.call(this,k,id,x,y,s);
+  };
+  const shot = R.drawProjectileSprite;
+  R.drawProjectileSprite = function(k,p) {
+    if (p.weapon !== prism) return shot.call(this,k,p);
+    k.save();
+    p.trail?.slice(-12).forEach((point, i) => {
+      k.fillStyle = i % 2 ? '#8ef8d576' : '#bd9eff76';
+      k.fillRect(point.x, point.y, 2+i/3, 2+i/3);
+    });
+    crystal(k,p.x,p.y,13,this.reduced ? 0 : p.age*7);
+    k.fillStyle='#143147'; k.beginPath(); k.roundRect(p.x-17,p.y-33,34,16,4); k.fill();
+    k.font='bold 10px monospace'; k.textAlign='center'; k.fillStyle='#c4ffe4';
+    k.fillText(Math.max(0,C.WEAPONS[prism].fuse-p.age).toFixed(1)+'s',p.x,p.y-22);
+    k.restore();
+    return true;
+  };
+  const icon = C.drawWeaponCardIcon;
+  C.drawWeaponCardIcon = function(k,id,w,h) {
+    if (id !== prism) return icon(k,id,w,h);
+    k.clearRect(0,0,w,h); crystal(k,w/2,h/2,Math.min(w,h)*.36,-.3);
+  };
+  const art = C.createWeaponArt;
+  C.createWeaponArt = function(w) {
+    if(w.id !== 'prism') return art(w);
+    const canvas=document.createElement('canvas');
+    canvas.width=240; canvas.height=180; canvas.className='weapon-art'; canvas.setAttribute('aria-label',w.name);
+    C.drawWeaponCardIcon(canvas.getContext('2d'),prism,240,180);
+    return canvas;
+  };
+
+  const patch = document.createElement('dialog');
+  patch.id = 'skyPatch';
+  patch.setAttribute('aria-labelledby','patchTitle');
+  patch.innerHTML = `<header><h2 id="patchTitle">패치노트</h2><form method="dialog"><button aria-label="패치노트 닫기">닫기</button></form></header>
+    <article><small>v0.20.0</small><h3>오로라 전선</h3><ul>
+    <li><b>오로라 파수웜</b> — 첫 적 공격 방어, 자기 차례마다 체력 3 회복</li>
+    <li><b>프리즘 도탄탄</b> — 첫 충돌에 크게 튀어 올라 엄폐물 너머로 공격</li>
+    <li><b>강화 외형</b> — 결정 장식, 오로라, 입자 효과가 단계별로 변화</li>
+    <li><b>로비 및 로딩</b> — 부대 중심 로비와 전장 입장 화면 개편</li>
+    </ul></article><article><small>v0.19.0</small><h3>굴착과 추적</h3><p>플라즈마 용접기와 유도미사일 추가, 저격총 상향, 웜 쌓기 결과 및 보상 정산 개편.</p></article>`;
+  document.body.append(patch);
+  const patchButton = document.createElement('button');
+  patchButton.id = 'patchNotesEntry'; patchButton.textContent = '패치노트';
+  patchButton.onclick = () => patch.showModal();
+  document.querySelector('.home-showcase').append(patchButton);
+
+  const loading = document.createElement('div');
+  loading.id = 'skyDeployment'; loading.className = 'sky-loading'; loading.hidden = true;
+  loading.setAttribute('role','status');
+  loading.innerHTML = '<div><span></span><strong></strong><b>전장 준비 중</b><i aria-hidden="true"></i></div>';
+  $('app').append(loading);
+  window.PCSkyfront = {
+    show(map,mode) {
+      loading.querySelector('span').textContent = mode;
+      loading.querySelector('strong').textContent = map || '군도 원정';
+      loading.hidden = false;
+    },
+    hide() { loading.hidden = true; }
+  };
+  document.body.classList.add('skyfront');
+  window.dispatchEvent(new Event('pc:wallet-changed'));
+})();
