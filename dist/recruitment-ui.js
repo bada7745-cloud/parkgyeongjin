@@ -49,8 +49,9 @@
       });
       section.append(grid);
     }
-    const rates = element('details',null,'recruit-rates');
-    rates.append(element('summary','등급별·웜별 확률과 중복 보상'),element('p','같은 등급 안에서는 웜마다 등장 확률이 같습니다. 에픽 이상을 뽑으면 확정까지의 횟수가 초기화됩니다.'));
+    document.getElementById('shopOdds')?.remove();
+    const rates = element('dialog'); rates.id='shopOdds';
+    rates.append(element('h3','등급별·웜별 확률과 중복 보상'),element('p','같은 등급 안에서는 웜마다 등장 확률이 같습니다. 에픽 이상을 뽑으면 확정까지의 횟수가 초기화됩니다.'));
     for(const [i,tier] of config.tiers.entries()) {
       const fixed=i>=2?`${(tier.rate/22*100).toFixed(2)}%`:'0%';
       const line=element('div',null,'recruit-rate');
@@ -60,6 +61,10 @@
       line.append(element('p',`각 기본 ${perHero}% / 확정 ${fixedHero}% · ${tier.ids.map(id=>Critters.hero(id).name).join(', ')}`));
       rates.append(line);
     }
-    section.append(rates); body.append(section);
+    const form=element('form'); form.method='dialog'; const close=element('button','닫기'); form.append(close); rates.prepend(form);
+    document.body.append(rates);
+    const odds=element('button','등급별·웜별 확률과 중복 보상','recruit-rates-open');
+    odds.onclick=()=>rates.showModal();
+    header.append(odds); body.append(section);
   };
 })();

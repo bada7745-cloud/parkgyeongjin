@@ -1,0 +1,43 @@
+#stackArena:not([hidden]){padding:0;overflow:hidden;background:#152a45 url('island-camp.webp') center/cover}
+#stackArena .stack-arena-shell{height:100%;min-height:0;position:relative;display:block}
+#stackArena .stack-arena-shell header{position:absolute;inset:0 0 auto;z-index:5;padding:7px 12px;border-radius:0;background:#172940e8}
+#stackArena header small{display:none}
+#stackArena .stack-arena-layout{display:block;height:100%;position:relative}
+#stackArena .stack-arena-stage{position:absolute;inset:0;border-radius:0;display:block}
+#stackArena #towerScene{display:block;width:100%;height:100%;object-fit:fill}
+#stackArena .stack-arena-layout>aside{position:absolute;inset:auto 12px 8px;pointer-events:none;z-index:4;padding:0}
+#stackArena .stack-arena-layout>aside button{pointer-events:auto}
+#stackArena .tower-button-row{display:flex;justify-content:center;gap:8px}
+#stackArena .tower-button-row button{min-height:36px;padding:6px 12px}
+#stackArena #towerAnnouncement{margin:3px 0 0;min-height:0;text-shadow:0 2px 5px #172638}
+#stackArena #towerAnnouncement:empty{display:none}
+#stackArena #towerRules{display:none}
+#stackArena[data-phase=ready] .stack-arena-layout{display:grid;place-items:center}
+#stackArena[data-phase=ready] .stack-arena-layout>aside{position:relative;inset:auto;width:min(85%,420px);box-sizing:border-box;pointer-events:auto;background:#172c46ef;border:1px solid #f2cf85;border-radius:15px;padding:18px;box-shadow:0 16px 30px #0a17296b}
+#stackArena[data-phase=ready] #towerStart{min-height:44px;font-size:17px}
+#stackArena:is([data-phase=result],[data-phase=ending]) #towerResult{inset:18% auto 16%;left:50%;transform:translateX(-50%);width:min(75%,360px);padding:8px 14px;box-sizing:border-box;max-height:68%}
+#stackArena:is([data-phase=result],[data-phase=ending]) :is(#towerDrop,#towerFinish,#towerRunInfo,#towerState){display:none}
+#stackArena[data-phase=ending] .tower-button-row{display:none}
+#metaLayer[data-route=shop] .role-shell{background:radial-gradient(ellipse at 50% 0%,#314d65,#142538 72%);border-color:#a88760}
+#metaLayer[data-route=shop] #metaNav{gap:7px;background:#142538;padding-bottom:5px}
+#metaLayer[data-route=shop] #metaNav button{background:#29475d;border:1px solid #8e8f91;color:#f5eddb;min-width:105px;border-radius:8px;text-align:center}
+#metaLayer[data-route=shop] #metaNav button.selected{background:linear-gradient(#fff0b4,#e8b969);color:#37293b;border-color:#ffe6b2}
+#metaLayer[data-route=shop] #metaBody{overflow:hidden;padding-bottom:5px}
+#metaLayer[data-route=shop] #roleFooter{display:none}
+#metaLayer[data-route=shop] .meta-card{background:linear-gradient(#355870,#243348);border:1px solid #a58f73;border-radius:10px}
+#metaLayer[data-route=shop] .meta-card button{background:#ecd194;color:#31243d;border-radius:6px}
+.recruit-screen .recruit-header{background:linear-gradient(90deg,#142941fb 25%,#1c3b55d0 60%,#1d2d5369),url('hero-cover.jpg') center 40%/cover;border-color:#bea478}
+.recruit-screen .recruit-header h3{color:#ffdf99}
+.recruit-screen .recruit-controls button{background:linear-gradient(#ffe9a8,#e9bc72);color:#342537}
+.recruit-rates-open{display:block;margin:6px 0 0;background:none;color:#ffe2a4;border:1px solid #aa967a;border-radius:6px;padding:5px 9px;font-size:11px}
+#shopOdds{width:min(540px,90vw);max-height:84dvh;box-sizing:border-box;background:#182a40;color:#f7efdc;border:1px solid #e3bf80;border-radius:12px;padding:12px 15px}
+#shopOdds::backdrop{background:#141d2be0}#shopOdds form{text-align:right}#shopOdds form button{padding:5px 12px;background:#edcb84;color:#272135;border-radius:6px}#shopOdds h3{margin:3px 0}#shopOdds .recruit-rate{font-size:11px;padding:4px 0}#shopOdds .recruit-rate p{font-size:10px}
+@media(max-height:340px){#stackArena header h2{font-size:16px}#stackArena header button{min-height:32px;padding:4px 8px}#stackArena .stack-arena-shell header{padding:4px 8px}}
+@media(max-height:480px){.recruit-screen .recruit-header{padding:6px 10px!important}.recruit-screen .recruit-header h3{font-size:18px;margin:1px 0}.recruit-screen .recruit-header p{font-size:10px;margin:2px 0}.recruit-screen .recruit-controls{margin:4px 0}.recruit-screen .recruit-controls button{min-height:30px;padding:4px 8px;font-size:11px}.recruit-rates-open{margin-top:2px}#shopOdds{max-height:94dvh}#shopOdds p{margin:3px 0;font-size:11px}}
+@media(orientation:landscape) and (max-height:480px){
+ .recruit-screen:has(.recruit-results){display:grid;grid-template-columns:minmax(145px,30%) minmax(0,1fr);grid-template-rows:20px 103px 38px;align-items:start;gap:0 8px}
+ .recruit-screen:has(.recruit-results) .recruit-header{grid-row:1/4;grid-column:1}
+ .recruit-screen:has(.recruit-results) :is(h4,.recruit-results,.menu-pager){grid-column:2}
+ .recruit-screen:has(.recruit-results) .recruit-controls{display:grid;gap:3px}
+ .recruit-screen .recruit-results.menu-paged{margin:0!important}.recruit-screen .recruit-results .recruit-result canvas{height:36px;width:auto}.recruit-screen .recruit-results .recruit-result{gap:1px;padding:3px}.recruit-screen .recruit-results .recruit-result strong{font-size:11px}.recruit-screen .recruit-results .recruit-result small{font-size:9px}
+}
