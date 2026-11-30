@@ -1,0 +1,33 @@
+body.island-layout { --island-cream:#fff2cb; --island-ink:#253044; --island-gold:#ffcf69; }
+#turnDevice { width:100%; max-width:none; max-height:none; height:100%; box-sizing:border-box; margin:0; border:0; color:#fff2ce; text-align:center; padding:24vh 22px 20px; background:linear-gradient(#1728397c,#101c2fee),url('lobby-night.webp') center/cover; }
+#turnDevice::backdrop { background:#101d30; }
+.turn-device-icon { width:84px; height:50px; line-height:46px; font-size:36px; border:3px solid #ffdd89; border-radius:12px; margin:0 auto 24px; }
+.island-layout #lobby .home-layout .home-showcase { background:none; border:0; box-shadow:none; border-radius:0; overflow:visible; }
+.island-layout #lobby .home-title { padding:0; }
+.island-layout #lobby .home-layout .home-worm-slot { background:none; border:0; filter:drop-shadow(0 9px 8px #09132296); }
+.island-layout #lobby .home-worm-slot canvas { transform:scale(1.23); }
+.island-layout #lobby .home-worm-slot b { background:#17273de8; border:1px solid #ffdf9b8c; color:#fff1cf; padding:4px 6px; border-radius:7px; }
+.island-layout #lobby .crew-podium { opacity:.55; }
+.island-layout #lobby #heroInteractionStatus { text-shadow:0 2px 4px #081426; }
+.island-layout #lobby #homeNavItems .home-nav-card { background:linear-gradient(#56392e,#302536)!important; border:1px solid #e5aa63; box-shadow:0 3px 0 #1b1725,0 6px 12px #10132390; }
+.island-layout #lobby #campaignOpen { background:linear-gradient(#ffedaa,#ffc15c); color:#432d26; border-color:#fff0b2; box-shadow:0 4px 0 #936138; }
+.island-layout #lobby .expedition-card { background:#30283de8!important; border-color:#d0a76b; }
+.island-layout #lobby .expedition-summary span { color:#fff0bd; }
+.island-layout #outpostDialog { width:min(760px,calc(100vw - 24px)); background:linear-gradient(#192337da,#17253df2),url('lobby-day.webp') center/cover; border:2px solid #dcb471; }
+.outpost-map { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:12px 0; padding:8px; background:#27435e; border:1px solid #88aaaf; border-radius:10px; }
+.outpost-map button { position:relative; isolation:isolate; overflow:hidden; min-height:75px!important; padding:6px!important; color:#fff4d6!important; text-shadow:0 2px 3px #0b1623; background:#213e51!important; border:2px solid #c6b482!important; }
+.outpost-map button[aria-pressed=true] { border-color:#ffd578!important; box-shadow:0 0 0 2px #ffe19460; }
+.outpost-map img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; z-index:-1; opacity:.57; }
+.outpost-map button span { display:block; font-size:clamp(10px,2vw,14px); }
+.outpost-portrait { width:90px; height:auto; object-fit:contain; float:right; }
+.outpost-dialog article { display:flow-root; }
+.island-layout.playing #hud :is(.team,.timer,.battle-info) { color:#fff5d7; background:#292b48ed; border-color:#ddbc84; }
+.island-layout.playing #hud :is(.team b,.team small,.team span,.timer strong,.timer small,#turnLabel,#windValue) { color:#fff4d2; text-shadow:0 1px 2px #111b37; }
+.island-layout.playing #hud .battle-info { border-radius:12px; padding:3px 8px; }
+.island-layout.playing #controlDock :is(.elevation-control,.power-control,#loadout,.energy) { background:#fff0d9f5; border-color:#fff4ce; color:var(--island-ink); box-shadow:0 3px 0 #9a6c59; }
+.island-layout.playing #controlDock :is(b,small,#chargeHint,#worldAngle) { color:#3d3146; }
+.island-layout.playing #controlDock button:is(#left,#right,#jump,#angleUp,#angleDown,#faceFlip) { background:linear-gradient(#606794,#333859); color:#fff3cf; border-color:#e7c691; }
+.island-layout.playing #controlDock #fire { background:linear-gradient(#ffe5a5,#ffb65b); color:#432734; border-color:#fff7dd; box-shadow:0 5px 0 #9a563b; }
+.island-layout.playing #arsenal { background:#292940f5; border:2px solid #e5bd7e; color:#fff0cc; }
+.island-layout.playing #weaponCards button { background:#373852; border-color:#a69282; color:#fff4d5; }
+.island-layout.playing #weaponCards small { color:#ece6db; }

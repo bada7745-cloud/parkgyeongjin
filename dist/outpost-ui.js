@@ -14,7 +14,7 @@
   document.getElementById('homeNavItems').append(entry);
   const body = dialog.querySelector('.outpost-body');
   const status = dialog.querySelector('.outpost-message');
-  let tab = 'dispatch', selected, busy = false;
+  let tab = 'dispatch', selected, selectedRoute = 'reef', busy = false;
 
   function append(container, tag, text) {
     const node = document.createElement(tag);
@@ -76,9 +76,25 @@
     }
     picker.value=selected;
     picker.onchange=()=>{ selected=picker.value; render(); body.querySelector('select')?.focus(); };
+    const map = append(body,'div','');
+    map.className='outpost-map';
+    const art = {reef:'day',cloud:'dawn',ruins:'night'};
     for (const route of config.routes) {
+      const marker=append(map,'button','');
+      const selected=route.id===selectedRoute;
+      marker.setAttribute('aria-pressed',String(selected));
+      const image=append(marker,'img','');
+      image.src='lobby-'+art[route.id]+'.webp'; image.alt='';
+      append(marker,'span',route.name);
+      if(s.firstClears.length<route.clears) append(marker,'span','🔒 '+route.clears+'개 클리어');
+      marker.onclick=()=>{selectedRoute=route.id;render();body.querySelector('[aria-pressed=true]')?.focus();};
+    }
+    for (const route of config.routes.filter(route=>route.id===selectedRoute)) {
       const article=append(body,'article','');
       const locked=s.firstClears.length<route.clears;
+      const portrait=append(article,'canvas','');
+      portrait.width=160;portrait.height=120;portrait.className='outpost-portrait';
+      Critters.drawHeroPortrait(portrait.getContext('2d'),Critters.hero(selected),160,120,s.heroLevels?.[selected]||0);
       const prize=config.reward(route,s.heroLevels?.[selected]||0);
       append(article,'h3',`${route.name} · ${route.minutes<60?`${route.minutes}분`:`${route.minutes/60}시간`}`);
       append(article,'p',`${prize.coins} 코인 · 설계도 ${prize.parts}개 · 파견 웜 조각 1개`);
