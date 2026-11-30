@@ -2,21 +2,22 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),ass
 await p.goto('https://pocket.test/');
 await p.waitForFunction(()=>window.PCStackArena&&Critters.renderRecruitment);
 await p.evaluate(async()=>{
- await PCWallet.run('commit',s=>{s.coins=2400;s.recruitStreak=19;});
+ await PCWallet.run('commit',s=>{s.coins=11400;s.recruitStreak=19;});
  const original=Math.random;
  window.restoreRecruitRandom=()=>{ Math.random=original; };
  Math.random=()=>0;
 });
 await p.locator('#shopEntry').click();
-await p.getByRole('button',{name:'1회 모집 · 200 코인',exact:true}).click();
+await p.getByRole('button',{name:'1회 모집 · 1,000 코인',exact:true}).click();
 await p.getByText('신규 영입',{exact:true}).waitFor();
 assert((await p.evaluate(()=>PCWallet.read())).heroes.includes('medic'));
-await p.getByRole('button',{name:'10회 모집 · 1,800 코인',exact:true}).click();
+await p.getByRole('button',{name:'10회 모집 · 10,000 코인',exact:true}).click();
 await p.waitForFunction(()=>document.querySelectorAll('.recruit-result').length===10);
 assert.equal(await p.evaluate(()=>PCWallet.read().shards.scout),50);
 assert.equal(await p.evaluate(()=>PCWallet.read().coins),400);
 await p.getByText('등급별·웜별 확률과 중복 보상',{exact:true}).click();
 await p.getByText(/레전더리 · 기본 1%/).waitFor();
+assert(await p.getByRole('button',{name:'1회 모집 · 1,000 코인',exact:true}).isDisabled());
 await p.getByRole('button',{name:'무기 구매',exact:true}).click();
 await p.locator('[data-product=frost]').getByRole('button').click();
 await p.waitForFunction(()=>PCWallet.read().weapons.includes('frost'));

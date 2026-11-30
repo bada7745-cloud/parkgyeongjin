@@ -8,7 +8,7 @@
     {name:'슈퍼 에픽', rate:5, shards:10, ids:['twin','parasite','storm','aurora']},
     {name:'레전더리', rate:1, shards:12, ids:['astral','archangel']}
   ];
-  const costs = {1:200,10:1800};
+  const costs = {1:1000,10:10000};
   const guarantee = 20;
   const rarity = id => tiers.findIndex(tier => tier.ids.includes(id));
   const streak = s => Number.isInteger(s.recruitStreak) ? Math.max(0,Math.min(guarantee-1,s.recruitStreak)) : 0;
