@@ -5,6 +5,7 @@
   let autoAttempted = false;
 
   async function enterFullscreen() {
+    if (window.parent !== window && window.parent.PCLandscape) return window.parent.PCLandscape.fullscreen();
     const root = document.documentElement;
     try {
       if (!document.fullscreenElement && !matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) {
