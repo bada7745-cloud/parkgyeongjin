@@ -114,7 +114,7 @@
   patch.id = 'skyPatch';
   patch.setAttribute('aria-labelledby','patchTitle');
   patch.innerHTML = `<header><h2 id="patchTitle">패치노트</h2><form method="dialog"><button aria-label="패치노트 닫기">닫기</button></form></header>
-    <article><small>v0.20.0</small><h3>오로라 전선</h3><ul>
+    <article><small>v0.21.0</small><h3>웜 모집 개편</h3><p>상점에서 웜 모집 1회 또는 10회. 중복 웜은 강화 조각으로 지급되며, 최대 20회 안에 에픽 이상이 등장합니다.</p></article><article><small>v0.20.0</small><h3>오로라 전선</h3><ul>
     <li><b>오로라 파수웜</b> — 첫 적 공격 방어, 자기 차례마다 체력 3 회복</li>
     <li><b>프리즘 도탄탄</b> — 첫 충돌에 크게 튀어 올라 엄폐물 너머로 공격</li>
     <li><b>강화 외형</b> — 결정 장식, 오로라, 입자 효과가 단계별로 변화</li>
