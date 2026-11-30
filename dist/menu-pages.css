@@ -1,0 +1,29 @@
+.menu-paged {display:grid!important;grid-template-columns:repeat(var(--page-columns),minmax(0,1fr))!important;gap:8px!important;overflow:visible!important;max-height:none!important;margin-block:6px!important;}
+.menu-paged>[data-off-page],.menu-paged>[hidden],.menu-pager[hidden]{display:none!important}
+.menu-pager {display:flex;align-items:center;justify-content:center;gap:13px;margin:7px auto 2px;color:#fff3d1;font-size:12px;font-weight:800;}
+.menu-pager button,.panel>.menu-pager button {min-height:32px;min-width:65px;padding:4px 9px;border:1px solid #ffe5a4;border-radius:7px;background:#edcb84;color:#382c3d;font-size:12px;font-weight:800;}
+.menu-pager button:disabled{opacity:.42}.menu-pager span{min-width:40px;text-align:center;color:inherit}
+#campaignPanel .menu-pager{color:#443647}
+body.playing #arsenal #weaponCards.menu-paged{flex:0 0 auto;grid-template-columns:repeat(var(--page-columns),minmax(0,1fr))!important}
+body.playing #arsenal .menu-pager{flex:none}
+@media (max-height:480px) {
+ #metaLayer .role-shell>header{padding:5px 12px}#metaLayer .role-shell #metaNav{padding:0 12px 4px}#metaLayer .role-shell #metaNav button{padding:5px 10px}
+ #metaLayer .role-shell #metaBody{padding:3px 12px 8px}#metaLayer .role-shell :is(#roleFooter,.meta-note){display:none}
+ #metaLayer .role-shell #metaMessage:empty{min-height:0}#metaLayer .role-shell #metaMessage{margin:2px 0}
+ #metaLayer .role-shell .squad-grid {margin-bottom:4px;gap:6px}#metaLayer .role-shell .squad-grid button{min-height:28px;padding:2px 4px}
+ #metaLayer .role-shell .menu-paged :is(.meta-card,.mission-card),#reinforceBody .menu-paged .reinforce-card{min-height:0;padding:5px!important;gap:3px;margin:0}
+ #metaLayer .role-shell .menu-paged canvas,#reinforceBody .menu-paged canvas{height:47px!important;width:100%!important;object-fit:contain}
+ #metaLayer .role-shell .menu-paged :is(h3,p,small,em),#reinforceBody .menu-paged :is(h3,p,small){margin:2px 0;font-size:10px;line-height:1.2;min-height:0}
+ #metaLayer .role-shell .menu-paged button,#reinforceBody .menu-paged button{min-height:29px;padding:3px 4px;font-size:10px}
+ #reinforceBody .reinforce-tabs{margin:5px 0;gap:6px}#reinforceBody .reinforce-tabs button{min-height:29px;padding:3px 9px}#reinforceBody .reinforce-help{margin:3px 0;font-size:10px}
+ #reinforceBody .upgrade-stars{font-size:13px;letter-spacing:2px;margin:2px 0}#reinforceBody .fragment-collection{margin:5px 0;padding:4px 8px;font-size:10px}
+ #campaignPanel #stageGrid .stage-card{min-height:0;padding:4px!important;gap:3px}#campaignPanel #stageGrid canvas{height:38px!important}#campaignPanel #stageGrid :is(small,b,em,span){font-size:10px;line-height:1.2;margin:1px 0}
+ #campaignPanel .campaign-storage{display:none}#campaignPanel #campaignClose{margin-top:5px}
+ #campaignPanel{padding:8px 12px!important}#campaignPanel>small{display:none}#campaignPanel h2{font-size:18px!important;margin:3px 0!important}#campaignPanel #campaignProgress{font-size:10px;margin:3px 0}#campaignPanel #stageGrid{padding:0!important}#campaignPanel #campaignClose{min-height:27px;padding:3px 8px}
+ body.playing #arsenal #weaponCards button{min-height:0;padding:4px}body.playing.hero-theme #arsenal #weaponCards canvas{height:32px!important}#arsenal #weaponCards :is(b,small,em){font-size:9px;line-height:1.15;margin:2px 0}
+ .recruit-screen:has(.recruit-results) .recruit-header{padding:5px 9px!important}.recruit-screen:has(.recruit-results) .recruit-header h3{font-size:17px}.recruit-screen:has(.recruit-results) .recruit-header p{font-size:10px;margin:2px 0}.recruit-screen:has(.recruit-results) .recruit-controls{margin:3px 0}.recruit-screen:has(.recruit-results) .recruit-controls button{min-height:30px;padding:4px 7px}.recruit-screen h4{margin:3px 0}.recruit-result canvas{height:40px;width:auto}.recruit-result{padding:4px;gap:2px}.recruit-rates{margin-top:5px;padding:4px 9px}
+ #metaLayer .role-shell .menu-paged canvas.weapon-art{height:42px!important;min-height:0!important}#metaLayer .role-shell #roleEyebrow{display:none}#metaLayer .role-shell #roleTitle{font-size:18px;margin:1px 0}#metaLayer .role-shell #metaClose{height:32px}
+ #metaLayer .role-shell .menu-paged .meta-card div.shop-weapon-symbol{height:30px;min-height:0}#metaLayer .role-shell .menu-paged .meta-card p{margin:1px 0}#metaLayer .role-shell .menu-paged canvas{flex:none}
+ #metaLayer .role-shell .menu-paged .meta-card{min-height:0!important;height:auto!important}#metaLayer .role-shell .menu-paged .meta-card .hero-skill-icon{display:none}#metaLayer .role-shell .menu-paged .meta-card canvas{margin:0!important;max-height:36px!important}#metaLayer .role-shell .menu-paged .meta-card button{min-height:27px!important;margin:2px 0!important}#metaLayer .role-shell #metaNav{margin:0;gap:5px}
+ #arsenal #weaponHelpers{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0}#arsenal #weaponHelpers nav{margin:0;gap:3px}#arsenal #weaponHelpers nav button{font-size:10px;padding:3px 6px;min-height:25px}#arsenal>div:first-child{margin-bottom:3px;min-height:30px}
+}
