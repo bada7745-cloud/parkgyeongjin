@@ -37,15 +37,15 @@ body.skyfront #metaLayer { background:#101e2a; }
 body.skyfront .role-shell :is(h2,h3,.meta-card p,.meta-note,.meta-card small,#roleFooter) { color:var(--command-ink); text-shadow:none; }
 body.skyfront .role-shell .meta-card { background:linear-gradient(#294251,#1d3143); border:1px solid #698894; border-radius:10px; box-shadow:none; }
 body.skyfront .role-shell #roleFooter { background:#142333; }
-#skyPatch { color:#e7f1e5; background:#172b3c; width:min(560px,calc(100% - 28px)); max-height:85dvh; overflow:auto; padding:22px; border:1px solid #75a2ac; border-radius:12px; box-shadow:0 22px 70px #0009; }
-#skyPatch::backdrop { background:#07121bd6; }
-#skyPatch header { display:flex; justify-content:space-between; align-items:center; gap:20px; }
-#skyPatch h2,#skyPatch h3 { margin:8px 0; }
-#skyPatch article { border-top:1px solid #789fa45c; margin-top:16px; padding:15px 0 0; }
-#skyPatch small { color:#c9f27e; font-weight:800; }
-#skyPatch :is(li,p) { font-size:13px; line-height:1.8; }
-#skyPatch ul { padding-left:19px; }
-#skyPatch button { padding:8px 15px; min-height:40px; background:#c9f27e; color:#182e22; font-weight:800; border-radius:6px; }
+:is(#skyPatch,#outpostDialog) { color:#e7f1e5; background:#172b3c; width:min(560px,calc(100% - 28px)); max-height:85dvh; overflow:auto; padding:22px; border:1px solid #75a2ac; border-radius:12px; box-shadow:0 22px 70px #0009; }
+:is(#skyPatch,#outpostDialog)::backdrop { background:#07121bd6; }
+:is(#skyPatch,#outpostDialog) header { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+:is(#skyPatch,#outpostDialog) h2,:is(#skyPatch,#outpostDialog) h3 { margin:8px 0; }
+:is(#skyPatch,#outpostDialog) article { border-top:1px solid #789fa45c; margin-top:16px; padding:15px 0 0; }
+:is(#skyPatch,#outpostDialog) small { color:#c9f27e; font-weight:800; }
+:is(#skyPatch,#outpostDialog) :is(li,p) { font-size:13px; line-height:1.8; }
+:is(#skyPatch,#outpostDialog) ul { padding-left:19px; }
+:is(#skyPatch,#outpostDialog) button { padding:8px 15px; min-height:40px; background:#c9f27e; color:#182e22; font-weight:800; border-radius:6px; }
 #app .sky-loading { position:absolute; inset:0; z-index:200; display:grid; place-items:center; color:#f3ffe2; background:linear-gradient(90deg,#081624ed,#101a2d58),url('hero-cover.jpg') center/cover; text-align:left; }
 #app .sky-loading[hidden] { display:none; }
 #app .sky-loading>div { width:min(520px,88%); margin:0 auto; padding:22px; background:#0d1c2bcd; border-left:4px solid #c9f27e; }
@@ -54,3 +54,5 @@ body.skyfront .role-shell #roleFooter { background:#142333; }
 #app .sky-loading i { display:block; height:3px; margin-top:14px; background:linear-gradient(90deg,#8edfcd,#c9f27e,#8edfcd); background-size:200% 100%; animation:skyLoad .8s linear infinite; }
 @keyframes skyLoad { to { background-position:200% 0; } }
 @media (prefers-reduced-motion:reduce) { #app .sky-loading i { animation:none; } }
+
+.outpost-dialog nav{display:flex;gap:8px;margin-top:12px}.outpost-dialog nav button[aria-pressed=false]{background:#27485a;color:#d6e9e9}.outpost-dialog button:disabled{opacity:.55}.outpost-dialog select{padding:8px;border-radius:5px;color:#e7f4e5;background:#243e52}.outpost-dialog .outpost-message{color:#c9f27e}.outpost-dialog .outpost-timer{color:#c9f27e;font-weight:700}

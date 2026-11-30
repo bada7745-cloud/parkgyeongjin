@@ -1,0 +1,100 @@
+(function () {
+  'use strict';
+  const config = WormEconomy.Outpost;
+  const dialog = document.createElement('dialog');
+  dialog.id = 'outpostDialog';
+  dialog.className = 'outpost-dialog';
+  dialog.innerHTML = `<header><h2>군도 전초기지</h2><form method="dialog"><button>닫기</button></form></header>
+    <nav aria-label="전초기지 메뉴"><button value="dispatch">웜 파견</button><button value="collection">수집 도감</button></nav>
+    <p role="status" class="outpost-message"></p><section class="outpost-body"></section>`;
+  document.body.append(dialog);
+  const entry = document.createElement('button');
+  entry.className = 'home-nav-card reinforcement-entry';
+  entry.innerHTML = '<i aria-hidden="true">⌖</i><span><b>전초기지</b><small>파견 · 수집 도감</small></span>';
+  document.getElementById('homeNavItems').append(entry);
+  const body = dialog.querySelector('.outpost-body');
+  const status = dialog.querySelector('.outpost-message');
+  let tab = 'dispatch', selected, busy = false;
+
+  function append(container, tag, text) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    container.append(node);
+    return node;
+  }
+  function button(container,label,disabled,action) {
+    const node = append(container,'button',label);
+    node.disabled = disabled;
+    node.onclick = action;
+  }
+  async function act(method,args,feedback) {
+    if (busy) return;
+    busy = true;
+    try {
+      const result = await PCWallet.run(method,...args);
+      status.textContent = feedback(result);
+      render();
+    } catch (error) {
+      status.textContent = error.message;
+    } finally { busy = false; }
+  }
+  function render() {
+    const s = PCWallet.read();
+    const post = s.outpost || {};
+    body.replaceChildren();
+    for (const control of dialog.querySelectorAll('nav button')) control.setAttribute('aria-pressed',String(control.value === tab));
+    if (tab === 'collection') {
+      for(const group of config.collections) {
+        const article = append(body,'article','');
+        const owned = group.heroes.filter(id=>s.heroes.includes(id)).length;
+        const claimed = post.claimed?.includes(group.id);
+        append(article,'h3',`${group.name} · ${owned}/${group.heroes.length}`);
+        append(article,'p',group.heroes.map(id=>`${s.heroes.includes(id)?'✓':'○'} ${Critters.hero(id).name}`).join(' · '));
+        append(article,'p',`${group.coins.toLocaleString()} 코인 · 설계도 ${group.parts}개`);
+        button(article,claimed?'수령 완료':'세트 보상 받기',claimed||owned!==group.heroes.length,()=>act('claimCollection',[group.id],()=> '세트 보상을 지급했습니다.'));
+      }
+      return;
+    }
+    if (post.active) {
+      const mission=post.active, route=config.routes.find(r=>r.id===mission.routeId);
+      const article=append(body,'article','');
+      append(article,'h3',route.name);
+      append(article,'p',`${Critters.hero(mission.heroId).name} · ${mission.coins} 코인 · 설계도 ${mission.parts}개 · 파견 웜 조각 1개`);
+      const timer=append(article,'p','');
+      timer.className='outpost-timer'; timer.dataset.ends=mission.ends;
+      button(article,'탐사 보상 받기',true,()=>act('claimDispatch',[],r=>`${r.coins} 코인 · 설계도 ${r.parts}개 · ${Critters.hero(r.heroId).name} 조각 1개 지급`));
+      updateTimer();
+      return;
+    }
+    append(body,'p','파견 중에도 전투에 출전할 수 있습니다. 웜 강화 +1마다 파견 코인 보상이 5% 늘어납니다.');
+    const label=append(body,'label','파견할 웜 ');
+    const picker=append(label,'select','');
+    if(!s.heroes.includes(selected)) selected=s.heroes[0];
+    for (const id of s.heroes) {
+      const option=append(picker,'option',`${Critters.hero(id).name} +${s.heroLevels?.[id]||0}`);
+      option.value=id;
+    }
+    picker.value=selected;
+    picker.onchange=()=>{ selected=picker.value; render(); body.querySelector('select')?.focus(); };
+    for (const route of config.routes) {
+      const article=append(body,'article','');
+      const locked=s.firstClears.length<route.clears;
+      const prize=config.reward(route,s.heroLevels?.[selected]||0);
+      append(article,'h3',`${route.name} · ${route.minutes<60?`${route.minutes}분`:`${route.minutes/60}시간`}`);
+      append(article,'p',`${prize.coins} 코인 · 설계도 ${prize.parts}개 · 파견 웜 조각 1개`);
+      button(article,locked?`스테이지 ${route.clears}개 클리어 후 개방`:'파견 보내기',locked,()=>act('dispatchWorm',[route.id,selected],()=> '탐사를 시작했습니다.'));
+    }
+  }
+  function updateTimer() {
+    if(!dialog.open) return;
+    const timer=body.querySelector('.outpost-timer');
+    if (!timer) return;
+    const seconds=Math.max(0,Math.ceil((Number(timer.dataset.ends)-Date.now())/1000));
+    const h=Math.floor(seconds/3600), m=Math.floor(seconds%3600/60), s=seconds%60;
+    timer.textContent=seconds?`남은 시간 ${h?`${h}시간 `:''}${m}분 ${s}초`:'탐사 완료';
+    timer.nextElementSibling.disabled=seconds>0;
+  }
+  for (const control of dialog.querySelectorAll('nav button')) control.onclick=()=>{tab=control.value;status.textContent='';render();};
+  entry.onclick=()=>{status.textContent='';dialog.showModal();render();};
+  setInterval(updateTimer,1000);
+})();
