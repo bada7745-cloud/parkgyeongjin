@@ -15,6 +15,7 @@
   document.getElementById('homeNavItems').append(entry);
   const body = dialog.querySelector('.outpost-body');
   const status = dialog.querySelector('.outpost-message');
+  let collectionPage = 0;
   let tab = 'dispatch', selected, selectedRoute = 'reef', busy = false;
 
   function append(container, tag, text) {
@@ -43,16 +44,42 @@
     const s = PCWallet.read();
     const post = s.outpost || {};
     body.replaceChildren();
+    dialog.dataset.view=tab==='collection'?'collection':post.active?'active':'dispatch';
+    body.style.setProperty('--route-image',"url('lobby-"+({reef:'day',cloud:'dawn',ruins:'night'}[post.active?.routeId||selectedRoute])+".webp')");
     for (const control of dialog.querySelectorAll('nav button')) control.setAttribute('aria-pressed',String(control.value === tab));
     if (tab === 'collection') {
-      for(const group of config.collections) {
-        const article = append(body,'article','');
+      const pageSize = matchMedia('(max-height: 480px)').matches ? 2 : 4;
+      const pages = Math.max(1, Math.ceil(config.collections.length / pageSize));
+      collectionPage = Math.min(collectionPage, pages - 1);
+      const cards = append(body, 'div', '');
+      cards.className = 'outpost-collection-grid';
+      for (const group of config.collections.slice(collectionPage * pageSize, (collectionPage + 1) * pageSize)) {
+        const article = append(cards,'article','');
         const owned = group.heroes.filter(id=>s.heroes.includes(id)).length;
         const claimed = post.claimed?.includes(group.id);
-        append(article,'h3',`${group.name} · ${owned}/${group.heroes.length}`);
+        const portraits=append(article,'div','');portraits.className='collection-faces';
+        for(const id of group.heroes){
+          const art=append(portraits,'canvas','');art.width=88;art.height=68;
+          art.classList.toggle('missing',!s.heroes.includes(id));
+          Critters.drawHeroPortrait(art.getContext('2d'),Critters.hero(id),88,68);
+        }
+        append(article,'h3',group.name+' · '+owned+'/'+group.heroes.length);
         append(article,'p',group.heroes.map(id=>`${s.heroes.includes(id)?'✓':'○'} ${Critters.hero(id).name}`).join(' · '));
         append(article,'p',`${group.coins.toLocaleString()} 코인 · 설계도 ${group.parts}개`);
         button(article,claimed?'수령 완료':'세트 보상 받기',claimed||owned!==group.heroes.length,()=>act('claimCollection',[group.id],()=> '세트 보상을 지급했습니다.'));
+      }
+      if (pages > 1) {
+        const pager = append(body, 'div', '');
+        pager.className = 'outpost-pager';
+        function changePage(delta) {
+          collectionPage += delta;
+          render();
+          const next = body.querySelectorAll('.outpost-pager button:not(:disabled)');
+          (delta > 0 ? next[next.length - 1] : next[0])?.focus();
+        }
+        button(pager, '← 이전', collectionPage === 0, () => changePage(-1));
+        append(pager, 'span', (collectionPage + 1) + ' / ' + pages);
+        button(pager, '다음 →', collectionPage === pages - 1, () => changePage(1));
       }
       return;
     }
@@ -67,7 +94,7 @@
       updateTimer();
       return;
     }
-    append(body,'p','파견 중에도 전투에 출전할 수 있습니다. 웜 강화 +1마다 파견 코인 보상이 5% 늘어납니다.');
+    body.title='웜 강화 +1마다 파견 코인 보상 5% 증가';
     const label=append(body,'label','파견할 웜 ');
     const picker=append(label,'select','');
     if(!s.heroes.includes(selected)) selected=s.heroes[0];
