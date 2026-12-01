@@ -71,6 +71,10 @@
         rating.textContent+=' ✦';
         b.setAttribute('aria-label',b.getAttribute('aria-label')+' · 전술 훈장 획득');
       }
+      if(stage.id<45&&stage.id%5===1){
+        const rescue=PCWallet.read().tideRescues?.[stage.id]?'귀환 완료':'구조 부표';
+        rating.textContent+=' · '+rescue;b.setAttribute('aria-label',b.getAttribute('aria-label')+' · '+rescue);
+      }
       b.append(disc,label,rating);
       b.addEventListener('focus',()=>{detail.textContent=(stage.id+1)+' '+stage.name+' · '+(stage.tip||'')+(C.lighthouseTrial?.(stage.id)?' · 훈장: '+C.lighthouseTrial(stage.id):'');});
       b.onclick=()=>launch(stage.id);

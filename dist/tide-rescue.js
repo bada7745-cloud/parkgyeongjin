@@ -16,10 +16,19 @@
         this.emit('message',{text:'조난 신호! 금빛 구조 부표에 접근하세요.'});
       }
       if(Math.hypot(marker.x-this.active.x,marker.y-this.active.y)<42){
-        this.stats.tideRescued=true;this.emit('message',{text:'구조 완료! 이번 전투에서 승리하면 구조 기록이 남습니다.'});
+        this.stats.tideRescued=true;this.emit('pierRescue',{x:marker.x,y:marker.y});this.emit('message',{text:'구조 완료! 이번 전투에서 승리하면 구조 기록이 남습니다.'});
       }
     }
     return step.call(this,dt);
+  };
+  const event=R.event;
+  R.event=function(e){
+    event.call(this,e);
+    if(e.type!=='pierRescue')return;
+    this.texts.push({text:'구조 신호 수신',x:e.x,y:e.y-40,life:1.3,color:'#fff4b1'});
+    if(this.reduced)return;
+    this.rings.push({x:e.x,y:e.y,r:54,life:.6,max:.6});
+    for(let i=0;i<12;i++){const a=i*Math.PI/6;this.fx.push({x:e.x,y:e.y,vx:Math.cos(a)*65,vy:Math.sin(a)*55-42,life:.65,max:.65,size:3,color:i%2?'#ffce7c':'#a5f2e6',type:'debris'});}
   };
   const deco=R.decorations;
   R.decorations=function(k,back){

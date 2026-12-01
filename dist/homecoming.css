@@ -1,0 +1,26 @@
+#lobby #homecomingPier,#lobby #pierResident{position:absolute;z-index:110;pointer-events:auto;min-height:36px;min-width:44px;padding:0;box-shadow:none}
+#lobby #homecomingPier{left:22%;top:68%;width:auto;display:flex;align-items:center;gap:3px;border:1px solid #efcf98;border-radius:12px;background:#244956ed;color:#fff5cd;font-size:clamp(10px,2.8vmin,14px);padding:0 7px}
+#homecomingPier i{font-style:normal;color:#ffdda3}
+#lobby #pierResident{left:34%;top:63%;height:40px;width:45px;border:0;background:none;animation:pierWalk 14s ease-in-out infinite}
+#lobby #pierResident[hidden]{display:none}
+@keyframes pierWalk{0%,100%{transform:translate(0,0)}45%,55%{transform:translate(9vw,-3vh)}}
+#pierBook{box-sizing:border-box;width:min(88vw,680px);padding:clamp(8px,3vmin,20px);border:2px solid #bb986d;border-radius:17px;background:linear-gradient(135deg,#284b5b,#2b334e);color:#fff0d1}
+#pierBook::backdrop{background:#102033c7}#pierBook header,#pierBook footer{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#pierBook header strong{font-size:clamp(16px,4.7vmin,23px)}#pierBook header small{margin-left:auto}
+#pierBook section{display:grid;grid-template-columns:41% 1fr;margin:7px 0;border-radius:12px;overflow:hidden;background:linear-gradient(125deg,#e0bd90,#fff2d5);color:#46333e}
+.pier-stage{position:relative;isolation:isolate;overflow:hidden;min-height:108px;background:linear-gradient(#7c85ad,#ffbc95 70%,#ffc797)}
+.pier-moon{position:absolute;left:18%;top:14%;width:16%;aspect-ratio:1;background:#ffedc6;border-radius:50%;box-shadow:0 0 18px #ffdfb1}
+.pier-sea{position:absolute;inset:57% 0 0;background:repeating-linear-gradient(175deg,#5e8497 0 6px,#83acac 7px 8px,#598598 9px 17px)}
+.pier-rail{position:absolute;bottom:0;width:100%;height:14%;background:repeating-linear-gradient(95deg,#a47956 0 23px,#765747 24px 27px);border-top:3px solid #d3ad78}
+.pier-figure{position:absolute;bottom:11%;left:22%;width:58%;height:71%}
+.pier-face,.pier-tail,.pier-body{position:absolute;box-sizing:border-box;background:linear-gradient(115deg,#fff0d877,var(--skin) 43%,#935c6377),var(--skin);border:1.5px solid #5a4753;box-shadow:inset -2px -2px 0 #844e6229}
+.pier-body{left:28%;bottom:6%;width:44%;height:48%;border-radius:60% 35% 45% 48%;transform:rotate(12deg)}
+.pier-tail{left:2%;bottom:6%;width:48%;height:22%;transform:rotate(15deg);border-radius:58% 24% 35% 60%}
+.pier-face{left:35%;top:6%;width:53%;height:56%;border-radius:50% 52% 44% 46%}
+.pier-face:before,.pier-face:after{content:"";position:absolute;top:38%;width:12%;height:18%;border-radius:50%;background:radial-gradient(circle at 35% 25%,white 18%,#382e43 32%)}
+.pier-face:before{left:40%}.pier-face:after{left:67%}.pier-face em{position:absolute;left:45%;top:59%;width:28%;height:13%;border-bottom:2px solid #754854;border-radius:50%}
+.pier-face b{position:absolute;inset:-12% 5% auto -8%;height:42%;border-radius:50% 58% 17% 17%;background:var(--cloth);color:#fff1b4;font:700 clamp(9px,3vmin,17px)/1.1 Georgia;text-align:center;border-bottom:2px solid #e7c598}
+#pierBook[data-home=false] .pier-figure{filter:brightness(.3) saturate(.3)}
+#pierBook article{padding:clamp(8px,2.5vmin,18px)}#pierBook h2{font-size:clamp(17px,5vmin,27px);margin:2px 0}#pierBook p{margin:4px 0;font-size:clamp(12px,3.3vmin,18px);line-height:1.45}
+#pierBook button{border:1px solid #d2ad77;border-radius:9px;color:#fff0d1;background:linear-gradient(#497985,#31495d);padding:4px 10px;min-height:32px}#pierBook button[hidden]{display:none}#pierBook button:disabled{opacity:.4}
+@media(prefers-reduced-motion:reduce){#lobby #pierResident{animation:none}}
