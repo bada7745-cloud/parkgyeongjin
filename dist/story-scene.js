@@ -41,7 +41,8 @@
     get('storyChapter').textContent=`${ending?'전투 후':'전투 전'} · ${episode.chapter+1}장 ${chapter.title} · ${id+1}화`;
     get('storyTitle').textContent=episode.title;
     get('storySpeaker').textContent=ending?'군도 연대기':episode.speaker;
-    get('storyLine').textContent=ending?episode.closing:episode.opening;
+    const trial=C.lighthouseTrial?.(id);
+    get('storyLine').textContent=ending?episode.closing:episode.opening+(trial?' · 전술 훈장: '+trial:'');
     const old=get('storyPortrait');
     const portrait=old.getContext('2d');portrait.clearRect(0,0,old.width,old.height);
     if(!ending){

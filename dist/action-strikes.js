@@ -18,6 +18,12 @@
     const p=this.actionProjectile;
     const owner=this.units[p?.owner];
     const direct=p?.directHit===unit.id&&Math.hypot(p.x-unit.x,p.y-unit.y)<53;
+    if(p&&team===0&&C.lighthouseTrial?.(this.options.stage)){
+      p.lighthouseTargets??=new Set();
+      p.lighthouseTargets.add(unit.id);
+      if(p.lighthouseTargets.size>=2)this.stats.lighthouseDoubleHit=true;
+      if(direct&&this.stats.lighthouseRopeTurn===this.turn)this.stats.lighthouseRopeHit=true;
+    }
     const distant=owner&&Math.abs(owner.x-p.x)>530&&dealt>=15;
     const turn=this.actionHits??={turn:this.turn,teams:[new Set(),new Set()]};
     if(turn.turn!==this.turn){turn.turn=this.turn;turn.teams.forEach(hits=>hits.clear());}

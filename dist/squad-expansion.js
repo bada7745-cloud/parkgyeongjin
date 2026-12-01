@@ -66,7 +66,8 @@
       Object.assign(u,{character:hero.id,name:hero.name,hp,maxHP:hp,attack:hero.attack,guardCharges:hero.guard||0,skin:hero.color,skinShade:hero.shade});
     }
     const variants = ['prism','amber','icecomet','homing','carpet'];
-    const signatureId = stage>=35 ? variants[stage-35] : group.signature;
+    const lighthouseGear=['homing','amber','prism','icecomet','carpet'];
+    const signatureId = stage>=40 ? lighthouseGear[stage-40] : stage>=35 ? variants[stage-35] : group.signature;
     const signature = WEAPONS.findIndex(w=>w.id===signatureId);
     if (signature>=0) {
       g.options.enemySignature = signature;

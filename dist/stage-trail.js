@@ -67,8 +67,12 @@
       const rating=document.createElement('span');
       rating.className='trail-stars';
       rating.textContent=done?'★'.repeat(stars)+'☆'.repeat(3-stars):locked?'잠김':'출발';
+      if(progress.medals?.[stage.id]){
+        rating.textContent+=' ✦';
+        b.setAttribute('aria-label',b.getAttribute('aria-label')+' · 전술 훈장 획득');
+      }
       b.append(disc,label,rating);
-      b.addEventListener('focus',()=>{detail.textContent=(stage.id+1)+' '+stage.name+' · '+(stage.tip||'');});
+      b.addEventListener('focus',()=>{detail.textContent=(stage.id+1)+' '+stage.name+' · '+(stage.tip||'')+(C.lighthouseTrial?.(stage.id)?' · 훈장: '+C.lighthouseTrial(stage.id):'');});
       b.onclick=()=>launch(stage.id);
       if (stage.id===next) {
         const marker=document.createElement('span');
