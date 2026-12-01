@@ -23,7 +23,7 @@
       const cost = config.costs[count];
       const button = element('button',`${count}회 모집 · ${cost.toLocaleString()} 코인`);
       button.disabled = state.coins < cost;
-      button.onclick = () => action(async()=>{const results=await W.run('recruit',count);window.dispatchEvent(new CustomEvent('pc:recruit-reveal',{detail:results}));},'모집 완료 · 아래에서 결과를 확인하세요.');
+      button.onclick = () => action(async()=>{const results=await W.run('recruit',count);window.dispatchEvent(new CustomEvent('pc:recruit-reveal',{detail:results}));});
       controls.append(button);
     }
     const streak = config.streak(state);
@@ -31,24 +31,6 @@
     progress.setAttribute('aria-label','에픽 이상 확정 모집까지 진행');
     header.append(controls,element('p',`에픽 이상 확정까지 최대 ${config.guarantee-streak}회`),progress);
     section.append(header);
-    const results = Array.isArray(state.lastRecruit) ? state.lastRecruit.slice(0,10) : [];
-    if (results.length) {
-      section.append(element('h4','최근 모집 결과'));
-      const grid = element('div',null,'recruit-results');
-      results.forEach((result,index) => {
-        if (!result || config.rarity(result.id)<0) return;
-        const hero = Critters.hero(result.id);
-        const card = element('article',null,'recruit-result');
-        card.dataset.grade = config.rarity(hero.id);
-        card.style.setProperty('--reveal-delay',`${index*45}ms`);
-        const canvas = document.createElement('canvas'); canvas.width=160; canvas.height=125;
-        Critters.drawHeroPortrait(canvas.getContext('2d'),hero,160,125,state.heroLevels?.[hero.id]||0);
-        card.append(Critters.recruitBadge(hero.id),canvas,element('strong',hero.name),element('small',result.duplicate?`중복 · 조각 +${result.shards}`:'신규 영입'));
-        if(result.guaranteed)card.append(element('small','에픽 이상 확정'));
-        grid.append(card);
-      });
-      section.append(grid);
-    }
     document.getElementById('shopOdds')?.remove();
     const rates = element('dialog'); rates.id='shopOdds';
     rates.append(element('h3','등급별·웜별 확률과 중복 보상'),element('p','같은 등급 안에서는 웜마다 등장 확률이 같습니다. 에픽 이상을 뽑으면 확정까지의 횟수가 초기화됩니다.'));

@@ -1,44 +1,7 @@
 (function () {
   'use strict';
   const C = Critters;
-  const E = WormEconomy;
   const R = CritterRenderer.prototype;
-  const overlay = document.createElement('section');
-  overlay.id = 'recruitReveal';
-  overlay.hidden = true;
-  overlay.innerHTML = '<div class="reveal-rays"></div><div class="reveal-ring"></div><div class="reveal-card" aria-live="polite"><small></small><canvas width="300" height="190" aria-hidden="true"></canvas><strong></strong><span></span></div><button type="button">결과 보기</button>';
-  document.body.append(overlay);
-  let timer;
-  let previousFocus;
-  function closeReveal() {
-    clearTimeout(timer);
-    overlay.hidden = true;
-    if (previousFocus?.isConnected) previousFocus.focus();
-  }
-  const skip = overlay.querySelector('button');
-  skip.onclick = closeReveal;
-  overlay.onkeydown = e => { if (e.key==='Escape') closeReveal(); };
-  window.addEventListener('pc:recruit-reveal', e => {
-    if (!Array.isArray(e.detail) || !e.detail.length) return;
-    const result = e.detail.reduce((best,item)=>item.grade>best.grade?item:best);
-    const hero = C.hero(result.id);
-    const duration = [1100,1300,2400,3000,3500][result.grade];
-    previousFocus = document.activeElement;
-    overlay.hidden = true;
-    void overlay.offsetWidth;
-    overlay.dataset.grade = result.grade;
-    overlay.style.setProperty('--reveal-time', duration+'ms');
-    overlay.querySelector('small').textContent = E.Recruitment.tiers[result.grade].name;
-    overlay.querySelector('strong').textContent = hero.name;
-    overlay.querySelector('.reveal-card span').textContent = result.duplicate ? '웜 조각 +' + result.shards : '새 웜 합류';
-    const canvas = overlay.querySelector('canvas');
-    C.drawHeroPortrait(canvas.getContext('2d'),hero,300,190);
-    overlay.hidden = false;
-    skip.focus({preventScroll:true});
-    clearTimeout(timer);
-    timer = setTimeout(closeReveal,duration);
-  });
-
   function special(id) {
     return ['icecomet','amber'].includes(C.WEAPONS[id]?.id);
   }

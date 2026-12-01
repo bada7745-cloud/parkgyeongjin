@@ -73,7 +73,7 @@
   function filterChapters() {
     const selected=Number(chapterPicker.value);
     chapterCaption.textContent=C.storyChapters[selected].summary;
-    for(const stage of grid.children)stage.hidden=C.storyEpisodes[Number(stage.dataset.stage)]?.chapter!==selected;
+    C.stageTrail?.render(selected);
   }
   chapterPicker.onchange=filterChapters;
   function selectChapter(cleared) {

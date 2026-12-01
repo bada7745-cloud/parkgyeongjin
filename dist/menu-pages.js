@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const selector = '#stageGrid,#weaponCards,.meta-grid,.mission-grid,.reinforce-grid,.recruit-results';
+  const selector = '#weaponCards,.meta-grid,.mission-grid,.reinforce-grid';
   const states = new WeakMap();
   let pending = false;
 

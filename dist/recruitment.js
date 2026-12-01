@@ -48,7 +48,7 @@
         misses = grade >= 2 ? 0 : misses+1;
       }
       s.recruitStreak = misses;
-      s.lastRecruit = results;
+      delete s.lastRecruit;
       return results;
     });
   };
