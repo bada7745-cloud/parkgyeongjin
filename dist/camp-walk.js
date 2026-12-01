@@ -3,14 +3,14 @@
   const crew = document.getElementById('homeCrew');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const buildings = [
-    {id:'market',name:'파도 시장',icon:'🛍',task:'장 보는 중',sign:[.525,.285],door:[.50,.325],menu:'shopEntry'},
-    {id:'forge',name:'황동 공방',icon:'🔨',task:'장비 손질 중',sign:[.277,.586],door:[.328,.592],menu:'upgradeEntry'},
-    {id:'lookout',name:'별바람 관측소',icon:'🔭',task:'하늘 관측 중',sign:[.281,.327],door:[.316,.366],menu:'missionEntry'},
-    {id:'mill',name:'새싹 풍차',icon:'🌾',task:'곡식 나르는 중',sign:[.715,.317],door:[.655,.375],menu:'partyEntry'},
-    {id:'dock',name:'산호 선착장',icon:'⚓',task:'보급 상자 옮기는 중',sign:[.726,.507],door:[.666,.548],menu:'outpostEntry'}
+    {id:'market',name:'파도 시장',icon:'🛍',task:'장 보는 중',sign:[.52,.236],door:[.51,.30],road:[[.50,.315],[.445,.349],[.391,.409],[.415,.49]],menu:'shopEntry'},
+    {id:'forge',name:'황동 공방',icon:'🔨',task:'장비 손질 중',sign:[.275,.576],door:[.315,.655],road:[[.36,.642],[.39,.57],[.424,.526]],menu:'upgradeEntry'},
+    {id:'lookout',name:'별바람 관측소',icon:'🔭',task:'하늘 관측 중',sign:[.259,.246],door:[.302,.307],road:[[.333,.345],[.372,.367],[.391,.409],[.415,.49]],menu:'missionEntry'},
+    {id:'mill',name:'새싹 풍차',icon:'🌾',task:'곡식 나르는 중',sign:[.759,.269],door:[.727,.335],road:[[.71,.363],[.635,.392],[.612,.45],[.565,.511]],menu:'partyEntry'},
+    {id:'dock',name:'산호 선착장',icon:'⚓',task:'보급 상자 옮기는 중',sign:[.703,.506],door:[.647,.541],road:[[.62,.53],[.594,.492],[.564,.52]],menu:'outpostEntry'}
   ];
   const visitTime = 15, workStart = 11;
-  const plaza = [.49,.48];
+  const plaza = [.491,.539];
   const app=document.getElementById('app');
   const signs=document.createElement('div');
   signs.className='village-signs';
@@ -31,8 +31,10 @@
     try { wallet = PCWallet.read(); } catch { return; }
     const owned = [...new Set(wallet.heroes)];
     crew.replaceChildren();
-    walkers = owned.map((id,index) => {
-      const hero = Critters.hero(id);
+    const residents=[{id:"engineer",name:"항구 목수"},{id:"moss",name:"정원지기"},{id:"pirate",name:"나루지기"}];
+    walkers = [...owned,...residents.map(r=>r.id)].map((id,index) => {
+      const resident=residents[index-owned.length];
+      const hero = resident?{...Critters.hero(id),name:resident.name}:Critters.hero(id);
       const slot = document.createElement('button');
       slot.type = 'button';
       slot.className = 'home-worm-slot camp-walker';
@@ -72,11 +74,11 @@
       const previous=buildings[(shift+w.index+buildings.length-1)%buildings.length];
       const elapsed=reduce.matches?workStart:cycle%visitTime;
       const working=elapsed>=workStart;
-      const route=[previous.door,[(previous.door[0]+plaza[0])/2,previous.door[1]+.022],plaza,[(building.door[0]+plaza[0])/2,building.door[1]+.032],building.door];
-      const part=Math.min(3,Math.floor(elapsed/workStart*4));
+      const route=[previous.door,...previous.road,plaza,...[...building.road].reverse(),building.door];
+      const part=Math.min(route.length-2,Math.floor(elapsed/workStart*(route.length-1)));
       const here=route[part];
       const next=route[part+1];
-      const t=working?1:elapsed/workStart*4-part;
+      const t=working?1:elapsed/workStart*(route.length-1)-part;
       const lane=(Math.floor(w.index/buildings.length)%4-1.5)*.019;
       const x=here[0]+(next[0]-here[0])*t+lane, y=here[1]+(next[1]-here[1])*t+(w.index%3-1)*.012;
       position(w.slot,x,y);

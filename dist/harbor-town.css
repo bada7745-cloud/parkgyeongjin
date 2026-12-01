@@ -1,0 +1,31 @@
+body.harbor-town:not(.playing) #heroBackdrop{background-image:linear-gradient(0deg,#142f4240,transparent 22% 93%,#21414829),url('harbor-village.webp');background-size:100% 100%}
+body.harbor-town:not(.playing) #top{background:none;justify-content:space-between;gap:4px;padding:4px max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left))}
+.harbor-town:not(.playing) #brand,.playing #townProfile{display:none}
+#townProfile{display:flex;align-items:center;gap:2px;border:1px solid #ffd79b;border-radius:15px;background:linear-gradient(#386e78,#234855);box-shadow:0 3px 0 #25414a;color:#fff2cb;font-weight:850;font-size:clamp(10px,1.6vw,15px);padding:0 8px 0 0}
+#townProfile canvas{height:clamp(26px,8dvh,43px);width:auto}
+body.harbor-town:not(.playing) #homeCurrencies{margin-left:auto}
+body.harbor-town:not(.playing) #top .currency-pill{min-width:0;box-shadow:0 2px 0 #354955;background:#294857eb;color:white;border-color:#d3e7cc}
+body.harbor-town #lobby .home-nav,body.harbor-town #lobby #homeNavItems{position:static;display:contents}
+.harbor-town .town-tools{position:absolute;display:flex;gap:clamp(3px,1dvh,8px);z-index:113;align-items:center}
+.harbor-town .town-left{left:0;top:8%;flex-direction:column}
+.harbor-town .town-right{right:0;top:17%;flex-direction:column}
+.harbor-town .town-bottom{left:50%;bottom:0;transform:translateX(-50%);gap:clamp(7px,2vw,20px)}
+body.harbor-town.fixed-island #lobby #homeNavItems .town-tools .home-nav-card{width:clamp(40px,7vw,64px);height:auto;min-height:40px;display:grid;justify-items:center;align-content:center;gap:1px;border:0;background:none!important;box-shadow:none;padding:0;overflow:visible;color:white}
+body.harbor-town.fixed-island #lobby #homeNavItems .town-tools .home-nav-card i{margin:0;display:grid;place-items:center;width:clamp(27px,8.4dvh,45px);height:clamp(24px,7.8dvh,42px);font-size:clamp(16px,5dvh,28px)!important;color:#fff0b6;background:linear-gradient(150deg,#69999b,#265662);border:1px solid #fbd38b;border-radius:11px 11px 9px 9px;box-shadow:0 2px 0 #403741,0 3px 7px #15382e80}
+body.harbor-town.fixed-island #lobby #homeNavItems .town-tools .home-nav-card:nth-child(even) i{background:linear-gradient(150deg,#bd799b,#754369)}
+body.harbor-town.fixed-island #lobby #homeNavItems .town-tools .home-nav-card b{font-size:clamp(9px,2.7dvh,13px);white-space:nowrap;color:#fff8e9;text-shadow:0 1px 3px #132930,1px 0 2px #132930,-1px 0 2px #132930}
+body.harbor-town #lobby .home-play{position:absolute;right:0;bottom:0;z-index:115;width:auto;display:grid;justify-items:end;gap:4px}
+body.harbor-town #lobby .expedition-card{background:none!important;box-shadow:none;border:0;padding:0}
+body.harbor-town #lobby .expedition-card>.section-label,body.harbor-town #lobby .expedition-summary,body.harbor-town #lobby #heroInteractionStatus{display:none}
+body.harbor-town #lobby #campaignOpen{height:auto;min-height:40px;min-width:93px;padding:5px 13px;border-radius:14px;background:linear-gradient(#ffdd87,#ffa04d);border:2px solid #fff0b5;color:#503047;box-shadow:0 3px 0 #805441}
+.town-quick{font-size:10px;border-radius:8px;background:#24465aeb;color:#fff1d2;padding:4px 9px}
+.town-options{background:#27455a;color:#fff3d8;border:2px solid #eec487;border-radius:14px}
+.harbor-town .village-sign{border:1px solid #e4c698;background:#405847de;font-size:clamp(8px,2.2dvh,12px);padding:2px 6px}
+.harbor-town .mill-sails{left:77.4%;top:12.25%;z-index:1}
+.harbor-town .mill-sails i{width:6.3vw}
+#metaLayer[data-route=shop] .role-shell{background:linear-gradient(120deg,#234f59,#403451);border-color:#eccb91}
+#metaLayer[data-route=shop] .meta-card{background:linear-gradient(#fff1cb,#d9be93);border:2px solid #8c644e;color:#412f40}
+#metaLayer[data-route=shop] .meta-card :is(h3,p,small){color:#4b3b49}
+#metaLayer[data-route=shop] .meta-card button{background:linear-gradient(#b4da87,#65995e);color:#203d37;border:1px solid #597450}
+#summonScene[data-phase=results]{background:linear-gradient(#162c4aca,#2c3152c9),url('harbor-village.webp') center/cover}
+#summonScene[data-phase=results] article{background:linear-gradient(#fff2d4,#e7c99d);color:#47374d;border-color:#f9dda5}
