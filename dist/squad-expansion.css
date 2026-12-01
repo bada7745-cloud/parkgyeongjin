@@ -1,0 +1,20 @@
+.squad-grid:has(> :nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
+#recruitReveal[hidden]{display:none}
+#recruitReveal{--reveal:#8eeddb;position:fixed;inset:0;display:grid;place-items:center;isolation:isolate;z-index:500;overflow:hidden;background:radial-gradient(ellipse at center,#395783 0%,#101932 60%,#080b1b 100%);color:#fff4dd}
+#recruitReveal[data-grade="2"]{--reveal:#e39bff}
+#recruitReveal[data-grade="3"]{--reveal:#ffbd64}
+#recruitReveal[data-grade="4"]{--reveal:#ffe988;background:radial-gradient(ellipse at center,#635373,#181c4a 64%,#090b23)}
+.reveal-rays{position:absolute;inset:-60%;z-index:-1;background:repeating-conic-gradient(from 7deg,transparent 0deg 12deg,var(--reveal) 17deg,transparent 25deg 37deg);mask-image:radial-gradient(circle,#000 0,transparent 54%);animation:recruit-rays var(--reveal-time) ease-out both}
+.reveal-ring{position:absolute;z-index:-1;width:clamp(150px,51vmin,450px);aspect-ratio:1;border:2px solid var(--reveal);border-radius:50%;box-shadow:0 0 50px var(--reveal),inset 0 0 26px var(--reveal);animation:recruit-ring var(--reveal-time) ease-out both}
+.reveal-card{display:grid;text-align:center;justify-items:center;gap:3px;animation:recruit-card .55s cubic-bezier(.13,.68,.2,1) both;text-shadow:0 2px 6px #05081c}
+.reveal-card canvas{height:clamp(80px,35vmin,190px);width:auto;filter:drop-shadow(0 0 14px var(--reveal))}
+.reveal-card small{color:var(--reveal);font-weight:900;letter-spacing:.11em}
+.reveal-card strong{font-size:clamp(21px,6vmin,40px)}
+.reveal-card span{color:#efddef}
+#recruitReveal button{position:absolute;right:4%;bottom:6%;min-height:44px;padding:.4rem .9rem;border:1px solid #bbcde4;border-radius:12px;background:#182a4f;color:white;font-weight:bold}
+@keyframes recruit-rays{from{transform:scale(.6) rotate(-14deg);opacity:.18}35%{opacity:.57}to{transform:scale(1.17) rotate(29deg);opacity:.24}}
+@keyframes recruit-ring{from{transform:scale(.5);opacity:0}27%{opacity:.8}to{transform:scale(1.65);opacity:.08}}
+@keyframes recruit-card{from{transform:translateY(24px) scale(.72);opacity:0}to{transform:none;opacity:1}}
+#heroBackdrop::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 30% 22%,#ffe9aa44,transparent 43%),radial-gradient(circle at 44% 29%,#fff6aacc 0 1px,transparent 2.5px),radial-gradient(circle at 69% 37%,#c9f8ffdd 0 1px,transparent 2.5px);background-size:100% 100%,83px 91px,131px 109px;animation:village-lights 16s linear infinite}
+@keyframes village-lights{0%{background-position:0 0,0 0,0 0;opacity:.28}50%{opacity:.64}100%{background-position:0 0,83px -91px,-131px -109px;opacity:.28}}
+@media(prefers-reduced-motion:reduce){.reveal-card,.reveal-rays,.reveal-ring,#heroBackdrop::after{animation:none}.reveal-rays{opacity:.16}}

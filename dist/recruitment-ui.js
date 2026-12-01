@@ -23,7 +23,7 @@
       const cost = config.costs[count];
       const button = element('button',`${count}회 모집 · ${cost.toLocaleString()} 코인`);
       button.disabled = state.coins < cost;
-      button.onclick = () => action(()=>W.run('recruit',count),'모집 완료 · 아래에서 결과를 확인하세요.');
+      button.onclick = () => action(async()=>{const results=await W.run('recruit',count);window.dispatchEvent(new CustomEvent('pc:recruit-reveal',{detail:results}));},'모집 완료 · 아래에서 결과를 확인하세요.');
       controls.append(button);
     }
     const streak = config.streak(state);
