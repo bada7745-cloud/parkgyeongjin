@@ -1,0 +1,45 @@
+body.harbor-town.fixed-island #lobby #homeNavItems .town-tools .home-nav-card i.painted-icon{background:#17474d url('harbor-icons.webp') var(--tile-x) var(--tile-y)/300% 300%!important;width:clamp(32px,9dvh,55px);height:clamp(32px,9dvh,55px);border:1px solid #d9bc82;border-radius:10px;box-shadow:0 2px 0 #423341,0 3px 6px #18382e80}
+#metaLayer[data-route=shop] .role-shell{display:grid!important;grid-template: auto auto minmax(0,1fr) / clamp(80px,16vw,155px) minmax(0,1fr);height:100%;overflow:hidden;border:2px solid #c4a073;background:linear-gradient(130deg,#27404a,#29304c)}
+#metaLayer[data-route=shop] .role-shell>header{grid-area:1/1/2/3;background:linear-gradient(95deg,#215663,#26334c);border-bottom:2px solid #ba9665}
+#metaLayer[data-route=shop] .role-shell #metaNav{grid-area:2/1/4/2;display:flex;flex-direction:column;align-self:stretch;align-items:stretch;justify-content:flex-start;padding:9px 5px;background:linear-gradient(#2b4958,#203044);border-right:1px solid #ae8b68;gap:6px}
+#metaLayer[data-route=shop] #metaNav button{min-width:0;white-space:normal;min-height:38px;border-radius:8px;padding:5px;color:#e8f0ef}
+#metaLayer[data-route=shop] #metaNav button.selected{color:#432d42;background:linear-gradient(#ffdc87,#edaa62)}
+#metaLayer[data-route=shop] #metaMessage{grid-area:2/2}
+#metaLayer[data-route=shop] .role-shell #metaBody{grid-area:3/2;min-height:0;padding:6px;overflow:auto}
+#metaLayer[data-route=shop] .recruit-screen{display:block;height:100%;max-width:none;margin:0}
+#metaLayer[data-route=shop] .recruit-header{box-sizing:border-box;height:100%;min-height:160px;display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start;border-radius:13px;padding:clamp(8px,2.3vw,30px)!important;background:linear-gradient(90deg,#0c2638c9,transparent 68%),url('harbor-summon.webp') center/100% 100%;color:#fff1d9;border:1px solid #bc9c73}
+#metaLayer[data-route=shop] .recruit-header h3{color:#ffe6af;font-size:clamp(19px,5.7dvh,37px);text-shadow:0 2px 4px #1d2039}
+#metaLayer[data-route=shop] .recruit-header p{max-width:52%;line-height:1.35;color:#ffebcf;margin:3px 0}
+#metaLayer[data-route=shop] .recruit-header progress{width:42%;height:8px}
+#metaLayer[data-route=shop] .recruit-controls{display:flex;gap:5px;margin:6px 0}
+#metaLayer[data-route=shop] .recruit-controls button{background:linear-gradient(#fff0ab,#e9ac53);color:#472f39;border:1px solid #ffe6b0;box-shadow:0 2px 0 #896240}
+#metaLayer[data-route=shop] .recruit-rates-open{color:#e3f4ff;background:#233b54cf;border-color:#91b6c3}
+#metaLayer .meta-grid .meta-card,#wormBook article,#guildHall article{border-radius:12px;border:1px solid #cea779;box-shadow:inset 0 1px 0 #fff4cf70,0 2px 0 #4c394a}
+#metaLayer[data-route=shop] .meta-card{background:radial-gradient(ellipse at 50% 10%,#fff7d7,#e7d8b4 58%,#c2a174);color:#49374a}
+#metaLayer[data-route=shop] .meta-card button,#marketItem footer button{background:linear-gradient(#b6e598,#77af72);color:#214635;border:1px solid #50775d;border-radius:9px;font-weight:bold}
+#marketItem,#shopOdds{width:min(480px,89vw);border:2px solid #dfbc84;border-radius:16px;padding:12px;background:linear-gradient(#fff1d6,#dfc7ae);color:#433149}
+#marketItem::backdrop,#shopOdds::backdrop{background:#171e35bf}
+#marketItem header,#marketItem footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#marketItem h2{font-size:19px;margin:0}
+#marketItem section{display:flex;align-items:center;gap:10px;margin:10px 0}
+.market-art{width:34%;background:#f8e7c4;border:1px solid #c5ac87;border-radius:12px}.market-art canvas{width:100%;height:75px;object-fit:contain}
+#marketItem header button,#marketItem footer button,.odds-tiers button{padding:6px 10px;border-radius:8px;min-height:32px}
+.odds-tiers{display:flex;flex-wrap:wrap;gap:4px}.odds-tiers button{background:#385569;color:white;font-size:11px}
+.odds-tiers button[aria-pressed=true]{background:#c78448;color:#fff}
+#shopOdds .recruit-rate{margin-top:7px;border:1px solid #bc9d7e;background:#fff4d8;padding:9px;border-radius:9px}
+#summonScene[data-phase=reveal]{background:radial-gradient(ellipse,#2433568a,#151328db),url('harbor-summon.webp') center/cover}
+#summonScene[data-phase=results]{background:linear-gradient(#0a213a99,#18223ac9),url('harbor-summon.webp') center/cover}
+#summonScene .summon-results article{border:2px solid var(--edge,#94cdb6);border-radius:12px;box-shadow:inset 0 0 12px #fff7d3,0 2px 0 #483a54;animation:market-deal .35s ease-out backwards;animation-delay:calc(var(--card-index)*45ms)}
+.summon-results article[data-grade="1"]{--edge:#68b5ec}.summon-results article[data-grade="2"]{--edge:#b17ee3}.summon-results article[data-grade="3"]{--edge:#ec9880}.summon-results article[data-grade="4"]{--edge:#ffcf4b}
+@keyframes market-deal{from{opacity:0;transform:translateY(10px) rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){#summonScene .summon-results article{animation:none}}
+#metaLayer[data-route] #roleTitle{display:flex;align-items:center;gap:7px}
+#metaLayer:is([data-route=shop],[data-route=missions],[data-route=armory],[data-route=party]) #roleTitle::before,#wormBook header h2::before,#guildHall header h2::before{content:"";display:inline-block;vertical-align:middle;width:clamp(24px,7dvh,38px);aspect-ratio:1;border-radius:7px;background:#194249 url('harbor-icons.webp') var(--tile,0% 0%)/300% 300%}
+#metaLayer[data-route=missions]{--tile:0% 50%}#metaLayer[data-route=party]{--tile:100% 50%}#metaLayer[data-route=armory]{--tile:0% 100%}#wormBook{--tile:100% 100%}#guildHall{--tile:50% 50%}
+#wormBook header h2::before,#guildHall header h2::before{margin-right:7px}
+#metaLayer[data-route=missions] .mission-card{background:linear-gradient(145deg,#355968,#34405e);color:#fff0ce;border:1px solid #c4a278;border-radius:11px}
+#metaLayer[data-route=missions] .mission-card progress,#guildHall progress{accent-color:#edba67}
+#metaLayer[data-route=armory] .meta-card,#metaLayer[data-route=party] .meta-card{background:linear-gradient(145deg,#faf0ce,#dcd3b2);color:#403648}
+#metaLayer:is([data-route=armory],[data-route=party]) .meta-card :is(h3,p,small){color:#443c50}
+#metaLayer[data-route=shop] .role-shell #metaNav button{flex:0 0 auto;height:clamp(36px,11dvh,52px);width:100%;box-shadow:0 2px 0 #172939}
+#metaLayer[data-route=shop] #roleWallet :is(#metaCoins,#metaTokens){color:#ffe4a6}

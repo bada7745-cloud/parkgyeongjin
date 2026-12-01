@@ -17,7 +17,7 @@
   Critters.renderRecruitment = function (body,state,action) {
     const section = element('section',null,'recruit-screen');
     const header = element('header',null,'recruit-header');
-    header.append(element('h3','웜 모집'),element('p','신규 웜은 편성에 추가되고, 중복 웜은 해당 웜의 강화 조각으로 지급됩니다.'));
+    header.append(element('h3','별빛 부두 모집'),element('p','신규 웜은 편성에 추가되고, 중복 웜은 해당 웜의 강화 조각으로 지급됩니다.'));
     const controls = element('div',null,'recruit-controls');
     for (const count of [1,10]) {
       const cost = config.costs[count];
@@ -44,6 +44,15 @@
       rates.append(line);
     }
     const form=element('form'); form.method='dialog'; const close=element('button','닫기'); form.append(close); rates.prepend(form);
+    const pages=[...rates.querySelectorAll('.recruit-rate')];
+    const tabs=element('nav',null,'odds-tiers');
+    tabs.setAttribute('aria-label','확률을 볼 등급');
+    config.tiers.forEach((tier,i)=>{
+      const tab=element('button',tier.name);
+      tab.onclick=()=>{pages.forEach((p,n)=>p.hidden=n!==i);[...tabs.children].forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));};
+      tabs.append(tab);
+    });
+    pages[0].before(tabs);tabs.firstChild.click();
     document.body.append(rates);
     const odds=element('button','등급별·웜별 확률과 중복 보상','recruit-rates-open');
     odds.onclick=()=>rates.showModal();

@@ -45,6 +45,7 @@
     spotlight.querySelector('span').textContent=top.duplicate?'강화 조각 +'+top.shards:'새 웜 영입';
     const canvas=spotlight.querySelector('canvas');
     C.drawHeroPortrait(canvas.getContext('2d'),hero,canvas.width,canvas.height);
+    let cardsIndex=0;
     const cards=items.map(item=>{
       const card=document.createElement('article');
       const portrait=document.createElement('canvas');
@@ -56,6 +57,8 @@
       name.textContent=worm.name;
       const reward=document.createElement('small');
       reward.textContent=item.duplicate?'조각 +'+item.shards:'신규';
+      card.dataset.grade=item.grade;
+      card.style.setProperty('--card-index',cardsIndex++);
       card.append(C.recruitBadge(worm.id),portrait,name,reward);
       return card;
     });
