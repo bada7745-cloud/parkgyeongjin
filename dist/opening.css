@@ -1,0 +1,13 @@
+#opening::backdrop{background:transparent}
+#opening{margin:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;border:0;padding:0;position:fixed;inset:0;z-index:2147483600;isolation:isolate;overflow:hidden;background:#163445;color:#fff7d1;text-align:center}
+#opening .opening-art{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;object-position:50% 45%;transform:scale(1.06)}
+#opening.running .opening-art{animation:openingPan 5s cubic-bezier(.22,.58,.3,1) both}
+@keyframes openingPan{0%{transform:scale(1.18) translateX(2%)}46%{transform:scale(1.07) translateX(-.5%)}100%{transform:scale(1)}}
+#opening canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.opening-banner{position:absolute;bottom:max(4%,env(safe-area-inset-bottom));left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:clamp(2px,1vh,8px);background:radial-gradient(ellipse at center,#152c478a,transparent 62%);padding:5px}
+#opening h1{margin:0;font:1000 clamp(22px,7vmin,58px)/1.1 system-ui,sans-serif;letter-spacing:-.055em;color:#fff3bb;text-shadow:0 2px #9e582e,0 4px #503248,0 5px 10px #172639}
+#openingStart{border:2px solid #fff0ac;border-radius:15px;min-height:40px;padding:4px 32px;background:linear-gradient(#ffedac,#ffc26f 62%,#f4a357);box-shadow:0 3px 0 #985337,0 5px 13px #1630449c;color:#503247;font:900 clamp(16px,4vmin,25px)/1.15 system-ui,sans-serif}
+#openingStart[hidden],#openingStatus[hidden]{display:none}
+#openingStatus{margin:0;color:white;font-weight:800;text-shadow:0 2px 4px #111;min-height:40px;display:grid;align-content:center}
+#opening.clearing{background:transparent}#opening.clearing .opening-art,#opening.clearing .opening-banner{visibility:hidden}
+@media(prefers-reduced-motion:reduce){#opening.running .opening-art{animation:none;transform:none}}
