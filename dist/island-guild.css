@@ -1,0 +1,22 @@
+body.playing #controlDock.split-controls{--move-bottom:max(16px,env(safe-area-inset-bottom));--weapon-bottom:85px}
+body.playing .split-controls>.move-controls{width:auto;height:auto;display:flex;align-items:flex-end;gap:clamp(8px,1.5vw,17px)}
+body.playing .split-controls .move-controls button,body.playing .split-controls .move-controls #jump{width:clamp(46px,7vw,62px);height:clamp(46px,7vw,62px);border-radius:15px!important;display:grid;place-content:center;gap:3px}
+body.playing #controlDock.split-controls .move-controls button small{color:#fff1cc;font-size:10px;font-weight:800}
+body.playing #controlDock.split-controls .move-controls #jump{margin-left:4px;background:linear-gradient(#3a8c96,#214a67)}
+body.playing .split-controls .move-controls button:active:not(:disabled){box-shadow:0 1px 0 #8e9db3;transform:translateY(3px)}
+#openingCover{position:absolute;z-index:4;left:50%;top:clamp(93px,22dvh,137px);transform:translateX(-50%);padding:5px 11px;background:#173b55ee;border:1px solid #b6e6f4;border-radius:10px;color:#def7ff;font-weight:800;font-size:clamp(9px,1.7vw,12px);white-space:nowrap;pointer-events:none}
+#guildHall{margin:auto;padding:clamp(10px,2vw,22px);width:min(760px,92vw);max-height:92dvh;background:radial-gradient(ellipse at top,#49395d,#211e37 74%);border:2px solid #e6b97b;border-radius:18px;color:#fff2d2}
+#guildHall::backdrop{background:#100d25c9}
+#guildHall header{display:flex;align-items:center;justify-content:space-between}
+#guildHall h2{margin:0 0 4px;font-size:clamp(17px,3.7vw,27px)}
+#guildHall nav{display:flex;gap:8px}
+#guildHall button{padding:7px 12px;min-height:35px;border-radius:8px;background:#63547b;color:#fff2da;border:1px solid #d6ba9c;font-weight:800}
+#guildHall button[aria-pressed="true"],#guildHall article button{background:#f7cd83;color:#382847}
+#guildHall>p{margin:6px 0;color:#f4d2a5;font-size:12px}
+.guild-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1.4vw,14px)}
+.guild-cards article{display:grid;grid-template-rows:auto auto 1fr auto auto;gap:5px;padding:clamp(6px,1.4vw,14px);border:1px solid #ba9568;border-radius:11px;background:linear-gradient(#6a4d68,#3c3152);text-align:center}
+.guild-cards i{font-style:normal;font-size:clamp(17px,3.3vw,30px);color:#ffd77e}
+.guild-cards h3,.guild-cards p{margin:0;font-size:clamp(11px,1.9vw,15px)}
+.guild-cards p,.guild-cards small{font-size:clamp(9px,1.5vw,12px)}
+.guild-cards small{color:#ffe0a8}
+@media(max-height:360px){#guildHall button{min-height:31px;padding:4px 7px}.guild-cards article{gap:3px}.guild-cards i{line-height:1}}
