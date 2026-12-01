@@ -24,3 +24,5 @@
 #pierBook article{padding:clamp(8px,2.5vmin,18px)}#pierBook h2{font-size:clamp(17px,5vmin,27px);margin:2px 0}#pierBook p{margin:4px 0;font-size:clamp(12px,3.3vmin,18px);line-height:1.45}
 #pierBook button{border:1px solid #d2ad77;border-radius:9px;color:#fff0d1;background:linear-gradient(#497985,#31495d);padding:4px 10px;min-height:32px}#pierBook button[hidden]{display:none}#pierBook button:disabled{opacity:.4}
 @media(prefers-reduced-motion:reduce){#lobby #pierResident{animation:none}}
+
+#lobby #pierResident{animation:none}#pierResident canvas{width:100%;height:100%;display:block;pointer-events:none}

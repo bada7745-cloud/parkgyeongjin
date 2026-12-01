@@ -40,8 +40,7 @@
       slot.className = 'home-worm-slot camp-walker';
       slot.setAttribute('aria-label',`${hero.name} 인사하기`);
       const art = document.createElement('canvas');
-      art.width = 210; art.height = 196;
-      Critters.drawHeroPortrait(art.getContext('2d'),hero,210,196,wallet.heroLevels?.[id]||0);
+      art.width=160;art.height=140;
       const label=document.createElement('span');
       const name=document.createElement('b');
       name.textContent=hero.name;
@@ -51,13 +50,15 @@
       activity.hidden=true;
       slot.append(art,label,activity);
       crew.append(slot);
-      return {slot,art,activity,hero,index,hold:0,activityKey:''};
+      const w={slot,art,activity,hero,index,clock:4+index*.53,phase:index*.19,level:wallet.heroLevels?.[id]||0,pose:-1,age:2,lastX:null,activityKey:null};
+      slot.onclick=()=>{w.pose=(w.pose+1+Math.floor(Math.random()*3))%4;w.age=0;slot.dataset.pose=String(w.pose);window.dispatchEvent(new CustomEvent('pc:hero-interact',{detail:w.pose}));};
+      return w;
     });
     crew.dataset.dense = String(owned.length>8);
     place(performance.now());
   }
 
-  function place(now) {
+  function place(now,dt=0) {
     const bounds=crew.getBoundingClientRect();
     const stage=app.getBoundingClientRect();
     if (!bounds.width || !bounds.height) return;
@@ -67,8 +68,10 @@
     };
     markers.forEach((node,index)=>position(node,...buildings[index].sign));
     for (const w of walkers) {
-      if (!w.slot.isConnected || now<w.hold) continue;
-      const cycle=(reduce.matches?0:now/1000)+4+w.index*.53;
+      if(!w.slot.isConnected)continue;
+      w.age+=dt;
+      if(w.age>=1.3){delete w.slot.dataset.pose;w.clock+=dt;}
+      const cycle=w.clock;
       const shift=Math.floor(cycle/visitTime);
       const building=buildings[(shift+w.index)%buildings.length];
       const previous=buildings[(shift+w.index+buildings.length-1)%buildings.length];
@@ -81,6 +84,10 @@
       const t=working?1:elapsed/workStart*(route.length-1)-part;
       const lane=(Math.floor(w.index/buildings.length)%4-1.5)*.019;
       const x=here[0]+(next[0]-here[0])*t+lane, y=here[1]+(next[1]-here[1])*t+(w.index%3-1)*.012;
+      const xx=x*stage.width,yy=y*stage.height;
+      if(w.lastX!=null&&!reduce.matches)w.phase+=Math.hypot(xx-w.lastX,yy-w.lastY)*128/(23*Math.max(24,w.slot.offsetWidth)*1.12);
+      w.lastX=xx;w.lastY=yy;
+      VillageGait.draw(w.art,w.hero,w.phase,reduce.matches?1:now/1000+w.index,working?building.id:'',w.age<1.3?w.pose:-1,reduce.matches?0:Math.min(1,w.age/1.3),w.level);
       position(w.slot,x,y);
       w.slot.style.zIndex=String(Math.round(y*100));
       w.art.style.setProperty('--camp-facing',next[0]>=here[0]?'1':'-1');
@@ -96,14 +103,11 @@
   }
   function tick(now) {
     requestAnimationFrame(tick);
-    if (now-last < 50 || document.hidden || document.body.classList.contains('playing')) return;
-    last=now;
-    place(now);
+    if(document.hidden||document.body.classList.contains('playing')||document.querySelector('dialog[open]')||!document.getElementById('modalShade').hidden){last=now;return;}
+    if(now-last<32)return;
+    const dt=Math.min(.08,(now-last)/1000);last=now;place(now,dt);
+    window.PCPierMotion?.(dt,reduce.matches);
   }
-  crew.addEventListener('pointerdown',event=>{
-    const walker=walkers.find(w=>w.slot.contains(event.target));
-    if(walker)walker.hold=performance.now()+1300;
-  });
   const observe = new MutationObserver(() => {
     if (crew.children.length !== walkers.length || [...crew.children].some(n=>!n.classList.contains('camp-walker'))) populate();
   });

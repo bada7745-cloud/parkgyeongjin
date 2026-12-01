@@ -43,3 +43,7 @@ body.camp-walk #lobby #heroInteractionStatus {left:25%;right:31%;bottom:3px;font
 @keyframes villageStrike{to{transform:rotate(-5deg)}}
 @keyframes villageStudy{to{box-shadow:0 0 8px #fff7ab}}
 @media(prefers-reduced-motion:reduce){.camp-walker :is(.village-activity,canvas){animation:none!important}}
+
+body.camp-walk #lobby .home-layout #homeCrew .camp-walker canvas{animation:none!important;rotate:0;translate:0;transform:scaleX(var(--camp-facing,1)) scale(1.12)!important}
+
+body.camp-walk #lobby .home-layout #homeCrew .camp-walker{animation:none!important;transform:none!important}

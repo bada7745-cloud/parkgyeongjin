@@ -37,16 +37,29 @@
     const [prev,next]=dialog.querySelectorAll('footer button');prev.disabled=page===0;next.disabled=page===8;
   }
   function open(i){page=i;spoken=false;returned=saved();draw();dialog.showModal();}
+  const figure=document.createElement('canvas');figure.width=128;figure.height=112;walker.append(figure);
+  let guest,travel=0,stride=0,oldX=null;
+  window.PCPierMotion=(dt,reduced)=>{
+    if(!guest||walker.hidden)return;
+    if(!reduced)travel+=dt;
+    if(travel>=16){travel%=16;showWalker(true);}
+    const back=travel>=8,p=(travel%8)/8;
+    const u=Math.min(1,p/.83),fraction=back?1-u:u;
+    const x=fraction*walker.parentElement.clientWidth*.09;
+    if(oldX!==null)stride+=Math.abs(x-oldX)*128/(23*Math.max(24,walker.offsetWidth));
+    oldX=x;walker.style.transform='translate('+x+'px,'+(-fraction*walker.parentElement.clientHeight*.026)+'px)';
+    figure.style.transform=back?'scaleX(-1)':'none';VillageGait.draw(figure,guest,stride,reduced?1:travel);
+  };
   function showWalker(advance){
     const ready=residents.map((_,i)=>i).filter(i=>returned[i*5+1]);walker.hidden=!ready.length;
     if(!ready.length)return;
     walking=(walking+(advance?1:0))%ready.length;
-    const i=ready[walking],r=residents[i];appearance(walker,r);walker.setAttribute('aria-label',r[0]+'에게 말 걸기');walker.onclick=()=>open(i);
+    const i=ready[walking],r=residents[i];guest={color:r[2],shade:r[3],style:['scout','medic','iron','pirate','bee','engineer','guardian','astral','storm'][i]};walker.setAttribute('aria-label',r[0]+'에게 말 걸기');walker.onclick=()=>open(i);
   }
   entry.onclick=()=>open(0);dialog.querySelector('header button').onclick=()=>dialog.close();
   dialog.querySelector('.pier-talk').onclick=()=>{spoken=!spoken;draw();};
   dialog.querySelectorAll('footer button').forEach((b,i)=>b.onclick=()=>{page+=i?1:-1;spoken=false;draw();});
   function refresh(){returned=saved();showWalker(false);if(dialog.open)draw();}
   refresh();window.addEventListener('pc:wallet-changed',refresh);
-  walker.addEventListener('animationiteration',e=>{if(e.target===walker)showWalker(true);});
+  window.PCPierMotion(0,true);
 })();
