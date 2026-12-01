@@ -9,7 +9,7 @@
     {id:'mill',name:'새싹 풍차',icon:'🌾',task:'곡식 나르는 중',sign:[.715,.317],door:[.655,.375],menu:'partyEntry'},
     {id:'dock',name:'산호 선착장',icon:'⚓',task:'보급 상자 옮기는 중',sign:[.726,.507],door:[.666,.548],menu:'outpostEntry'}
   ];
-  const visitTime = 12, workStart = 5;
+  const visitTime = 15, workStart = 11;
   const plaza = [.49,.48];
   const app=document.getElementById('app');
   const signs=document.createElement('div');
@@ -72,10 +72,11 @@
       const previous=buildings[(shift+w.index+buildings.length-1)%buildings.length];
       const elapsed=reduce.matches?workStart:cycle%visitTime;
       const working=elapsed>=workStart;
-      const atHub=elapsed<workStart/2;
-      const here=atHub?previous.door:plaza;
-      const next=atHub?plaza:building.door;
-      const t=working?1:(elapsed%(workStart/2))/(workStart/2);
+      const route=[previous.door,[(previous.door[0]+plaza[0])/2,previous.door[1]+.022],plaza,[(building.door[0]+plaza[0])/2,building.door[1]+.032],building.door];
+      const part=Math.min(3,Math.floor(elapsed/workStart*4));
+      const here=route[part];
+      const next=route[part+1];
+      const t=working?1:elapsed/workStart*4-part;
       const lane=(Math.floor(w.index/buildings.length)%4-1.5)*.019;
       const x=here[0]+(next[0]-here[0])*t+lane, y=here[1]+(next[1]-here[1])*t+(w.index%3-1)*.012;
       position(w.slot,x,y);

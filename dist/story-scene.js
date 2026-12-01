@@ -69,10 +69,19 @@
     chapterPicker.append(option);
   });
   const chapterBar=document.createElement('div');
-  chapterBar.id='storyChapterBar';chapterBar.append(chapterPicker,chapterCaption);
+  chapterBar.id='storyChapterBar';
+  const previous=document.createElement('button'),forward=document.createElement('button'),title=document.createElement('strong');
+  previous.textContent='‹';forward.textContent='›';
+  previous.setAttribute('aria-label','이전 장');forward.setAttribute('aria-label','다음 장');
+  chapterPicker.hidden=true;
+  chapterBar.append(previous,title,forward,chapterPicker,chapterCaption);
+  function page(delta){chapterPicker.selectedIndex+=delta;filterChapters();}
+  previous.onclick=()=>page(-1);forward.onclick=()=>page(1);
   grid.before(chapterBar);
   function filterChapters() {
     const selected=Number(chapterPicker.value);
+    title.textContent=(selected+1)+'장 · '+C.storyChapters[selected].title;
+    previous.disabled=selected===0;forward.disabled=selected===C.storyChapters.length-1;
     chapterCaption.textContent=C.storyChapters[selected].summary;
     C.stageTrail?.render(selected);
   }

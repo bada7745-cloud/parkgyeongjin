@@ -1,0 +1,34 @@
+body.camp-walk:not(.playing) #lobby .home-title{display:none!important}
+.mill-sails{position:absolute;left:70%;top:27%;width:0;height:0;animation:mill-spin 9s linear infinite;pointer-events:none}
+.mill-sails i{position:absolute;transform-origin:0 50%;width:clamp(16px,3.4vw,58px);height:clamp(5px,.85vw,14px);border:1px solid #845b39;background:repeating-linear-gradient(90deg,#ffe6a2 0 18%,#b88957 20% 23%);clip-path:polygon(0 42%,30% 40%,36% 0,100% 6%,97% 100%,0 58%)}
+@keyframes mill-spin{to{transform:rotate(360deg)}}
+#campaignPanel.trail-panel #storyChapterBar{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;align-items:center;gap:4px;text-align:center}
+#storyChapterBar strong{color:#462e52}
+#campaignPanel #storyChapterBar button,#wormBook footer button{min-width:34px;min-height:34px;padding:0 8px;border-radius:10px;font-size:22px;background:#465982;color:white}
+#storyChapterBar #storyChapterCaption{display:none}
+body #campaignPanel.trail-panel #campaignClose,body #modalShade .panel :is(#resultLobby,#resultStageMap,#nextStage,#rematch,#closeGuide),#stackArena #stackArenaBack{width:auto;min-width:0;min-height:34px;display:inline-block;padding:5px 12px;margin:4px;border-radius:10px;font-size:13px;justify-self:end}
+body #campaignPanel.trail-panel #campaignClose{float:right}
+body.fixed-island #lobby #homeNavItems .home-nav-card:nth-child(3n+1){background:linear-gradient(#457e86,#244859)!important}
+body.fixed-island #lobby #homeNavItems .home-nav-card:nth-child(3n+2){background:linear-gradient(#956c91,#593c62)!important}
+body.fixed-island #lobby #homeNavItems .home-nav-card:nth-child(3n){background:linear-gradient(#986e42,#5d423a)!important}
+#wormBook{width:min(92vw,710px);padding:10px 15px;max-height:96dvh;overflow:auto;border:2px solid #e4be7c;border-radius:17px;background:linear-gradient(133deg,#234c65,#51426c);color:#fff3d7}
+#wormBook::backdrop{background:#12182ccd}
+#wormBook header,#wormBook footer{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#wormBook h2{margin:0;font-size:clamp(17px,5vmin,25px)}
+#wormBook section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:7px 0}
+#wormBook article{display:grid;align-content:start;justify-items:center;border:1px solid #dcc696;border-radius:10px;background:linear-gradient(#e6eedb,#eed3b2);padding:5px;text-align:center;color:#47324d}
+#wormBook article canvas{height:clamp(40px,21vmin,110px);max-width:100%;object-fit:contain}
+#wormBook p{margin:4px 0;font-size:clamp(9px,2.5vmin,13px)}
+#wormBook header button{background:#735576;color:white;border-radius:8px;padding:7px 12px}
+#wormBook footer{justify-content:center}
+.tower-preview{display:none}
+#stackArena[data-phase=ready] .stack-arena-stage{display:none}
+#stackArena[data-phase=ready] .stack-arena-layout{display:grid;grid-template-columns:45% 55%;align-items:center;background:linear-gradient(130deg,#193450b8,#5683a56b,#463457ce);padding:48px 5% 10px}
+#stackArena[data-phase=ready] .tower-preview{display:flex;position:relative;width:100%;height:100%;align-items:center;justify-content:center}
+.tower-preview canvas{position:absolute;height:43%;width:auto;filter:drop-shadow(0 5px 4px #18283d88)}
+.tower-preview canvas:first-child{bottom:0}.tower-preview canvas:nth-child(2){bottom:24%;margin-left:-8%}.tower-preview canvas:last-child{bottom:48%;animation:tower-sway 2s ease-in-out infinite alternate}
+@keyframes tower-sway{from{transform:translateX(-17%)}to{transform:translateX(17%)}}
+#stackArena[data-phase=ready] .stack-arena-layout>aside{width:min(100%,330px);background:linear-gradient(145deg,#355474f5,#524063f5);border:2px solid #f3d198}
+#stackArena[data-phase=ready] :is(#towerDrop,#towerFinish){display:none}
+#stackArena[data-phase=ready] #towerStart{width:auto;min-width:105px;padding:7px 14px;border-radius:12px;background:linear-gradient(#ffe59b,#f6a459);color:#422c42}
+@media(prefers-reduced-motion:reduce){.mill-sails,.tower-preview canvas:last-child{animation:none}}
