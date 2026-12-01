@@ -1,0 +1,18 @@
+#storyScene[data-mode=after][data-radio=true] .story-dialogue{grid-template-columns:clamp(58px,17vh,125px) minmax(0,1fr)}
+#storyScene[data-radio=true] #storyPortrait{display:block}
+#storyScene #tideTalk,#storyScene #tideReceive{width:auto;color:#effcf4;background:linear-gradient(#417c83,#25495e);border-color:#b4d9c5;margin:0}
+#storyScene #tideReceive{margin-right:auto;background:linear-gradient(#80648e,#3d3b63);color:#ffeeb8}
+#storyScene footer button[hidden]{display:none}
+#storyScene footer{gap:6px}#storyScene footer button{width:auto;min-height:32px;margin:0;padding:4px 9px}
+#tideArchive{box-sizing:border-box;width:min(86vw,680px);padding:clamp(12px,3vmin,24px);border:2px solid #caaa71;border-radius:18px;background:linear-gradient(125deg,#1b414c,#202a4a);color:#f8eed6}
+#tideArchive::backdrop{background:#081426c9}
+#tideArchive header,#tideArchive footer{display:flex;align-items:center;justify-content:space-between}
+#tideArchive section{display:grid;grid-template-columns:30% 1fr;align-items:center;gap:16px;margin:12px 0;padding:12px;border-radius:10px;background:linear-gradient(130deg,#e0c796,#fff0d4);color:#392d40}
+#tideArchive .tide-disc{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#27384b 0 3%,#455269 4% 5%,#293848 6% 8%);box-shadow:2px 6px 6px #47344666}
+.tide-disc i{width:38%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#312b42 0 9%,#f4c17d 10% 56%,#946d59 59%);border:1px solid #ffe0a8}
+#tideArchive[data-tuned=true] .tide-disc{background:conic-gradient(from 40deg,#37415466,transparent,#f1f0c733,transparent),repeating-radial-gradient(circle,#27384b 0 3%,#455269 4% 5%,#293848 6% 8%);animation:tideSpin 10s linear infinite}
+@keyframes tideSpin{to{transform:rotate(360deg)}}
+#tideArchive h2{margin:4px 0;font-size:clamp(17px,5vmin,30px)}#tideArchive p{margin:4px 0;line-height:1.5;font-size:clamp(13px,3.5vmin,18px)}
+#tideArchive button,#outpostDialog .tide-archive-entry{min-height:32px;margin:2px;padding:3px 9px;border:1px solid #dbba83;border-radius:9px;background:linear-gradient(#497980,#2a475f);color:#fff2cb}
+#tideArchive footer button,#tideArchive header button{min-width:38px;font-size:20px}#tideArchive button:disabled{opacity:.45}
+@media(prefers-reduced-motion:reduce){#tideArchive .tide-disc{animation:none!important}}

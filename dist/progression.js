@@ -17,6 +17,6 @@ const step=Game.prototype.step;Game.prototype.step=function(dt=C.STEP){if(!this.
 // Shop restrictions apply to AI planning as well as player selection.
 const ai=Game.prototype.aiShoot;Game.prototype.aiShoot=function(){const blocked=[];for(let i=0;i<WEAPONS.length;i++)if(this.weaponLock(i)&&this.ammo[this.team][i]!==0){blocked.push([i,this.ammo[this.team][i]]);this.ammo[this.team][i]=0;}try{return ai.call(this);}finally{for(const [i,n]of blocked)this.ammo[this.team][i]=n;}};
 const restore=Game.restore;Game.restore=function(d){const g=restore(d);if(g){for(const u of g.units){u.maxHP??=100;u.attack??=1;u.character??='scout';u.guardCharges??=0;}g.stats.teamTurns??=[Math.ceil(g.turn/2),Math.floor(g.turn/2)];g.stats.facts??={weapons:{},rope:0,batHits:0};}return g;};
-C.battleReport=g=>({id:g.options.matchId||'legacy:'+g.options.seed+':'+g.options.stage+':'+g.turn,mode:g.options.mode,stage:g.options.stage,winner:g.winner,teamSize:g.options.teamSize,survivors:g.alive(0).length,damage:g.stats.damage[0],turns:g.turn,weapons:g.stats.facts?.weapons||{},rope:g.stats.facts?.rope||0,batHits:g.stats.facts?.batHits||0});
+C.battleReport=g=>({id:g.options.matchId||'legacy:'+g.options.seed+':'+g.options.stage+':'+g.turn,mode:g.options.mode,stage:g.options.stage,winner:g.winner,teamSize:g.options.teamSize,survivors:g.alive(0).length,damage:g.stats.damage[0],turns:g.turn,weapons:g.stats.facts?.weapons||{},tideRescued:!!g.stats.tideRescued,rope:g.stats.facts?.rope||0,batHits:g.stats.facts?.batHits||0});
 if(typeof module!=='undefined')module.exports=C;
 })(globalThis);
