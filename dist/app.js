@@ -65,6 +65,11 @@ function launchStage(id){
     if(Critters.storyScene?.show(id,'before',launch,previous))showModal('storyScene');
     else launch();
   }
+window.addEventListener('pc:organ-trial',()=>{
+    if(!inLobby||launching)return;
+    const launch=()=>{options={...options,mode:'ai',difficulty:'normal',theme:Critters.STAGES[45].theme,layout:45};delete options.stage;startGame();};
+    Critters.storyScene.show(45,'before',launch,hideModal);showModal('storyScene');
+  });
 function campaignMenu(){
   const cleared=progress.cleared;
   $('campaignProgress').textContent=cleared.length+'/'+Critters.STAGES.length+' 클리어';

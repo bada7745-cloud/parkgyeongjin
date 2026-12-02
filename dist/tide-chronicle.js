@@ -56,7 +56,7 @@
   const show=C.storyScene.show;
   C.storyScene.show=function(id,kind,complete,back){
     if(!show.call(this,id,kind,complete,back))return false;
-    const after=kind==='after',ep=C.storyEpisodes[id],signal=after&&(id+1)%5===0;
+    const after=kind==='after',ep=C.storyEpisodes[id],signal=after&&ep.chapter<fragments.length&&(id+1)%5===0;
     const line=$('storyLine'),speaker=$('storySpeaker'),original=line.textContent,name=speaker.textContent;
     const canvas=$('storyPortrait'),k=canvas.getContext('2d');
     const baseImage=k.getImageData(0,0,canvas.width,canvas.height);

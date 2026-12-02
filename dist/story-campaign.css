@@ -11,6 +11,8 @@
 .story-overlay button{min-height:38px;padding:5px 14px;border-radius:6px;color:#372a3c;background:linear-gradient(#fff0b2,#ecb865);border:1px solid #ffe0a1;font-weight:800;box-shadow:0 2px 0 #976b4c}
 #storyBack{background:#283b54;color:#fff0cc;border-color:#b59075;box-shadow:none}
 #stageGrid .stage-card .story-stage-tag{color:#64447b;font-weight:850}#stageGrid .stage-card.locked .story-stage-tag{color:#62536f}
+#storyScene.organ-story{background:linear-gradient(#17264722,#15172c9c),url('storm-organ.webp') center/cover}
+#lobby #organTrial{width:auto;min-height:32px;margin:0;padding:3px 10px;border-radius:11px;border:1px solid #ffcf85;background:linear-gradient(#504c83,#363354);color:#fff3c9;font-weight:800}
 #storyChapterBar{display:flex;align-items:center;justify-content:center;gap:8px;margin:3px 0}#storyChapterPicker{min-height:29px;padding:3px 7px;background:#425778;color:#fff0c1;border:1px solid #b3956d;border-radius:6px;font-size:11px;font-weight:800}#campaignPanel #storyChapterCaption{margin:0;font-size:10px;line-height:1.2;color:#453b59}
 @media(max-height:340px){#storyChapterCaption{display:none}#campaignPanel .stage-card>[class=story-stage-tag]{line-height:1}}
 @media(max-height:400px){#campaignPanel #stageGrid .stage-card small:not(.story-stage-tag):not(:last-child){display:none}#campaignPanel #stageGrid .stage-card :is(b,small,em){padding-inline:4px}#campaignPanel #stageGrid .stage-card{gap:2px}}
