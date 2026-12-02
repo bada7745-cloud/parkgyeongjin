@@ -8,25 +8,30 @@
     storm:['#858de8','visor'],twin:['#d79f66','visor'],medic:['#d2efcf','cross'],moss:['#69ad65','leaf'],
     pirate:['#594768','pirate'],ninja:['#645286','visor'],bee:['#eeb946','feelers'],bunny:['#e8a4be','ears'],polar:['#83bcd7','cap']
   };
-  function draw(canvas,h,phase,time,job='',pose=-1,reaction=0,level=0){
+  function draw(canvas,h,phase,time,job='',pose=-1,reaction=0,level=0,moving=true){
     const k=canvas.getContext('2d');k.setTransform(canvas.width/128,0,0,canvas.height/112,0,0);k.clearRect(0,0,128,112);
     const [accent,hat]=designs[h.style]||designs.scout,color=h.color||'#efac8e',shade=h.shade||'#a97069';
     function oval(x,y,rx,ry,fill,angle=0){k.beginPath();k.ellipse(x,y,rx,ry,angle,0,tau);k.fillStyle=fill;k.fill();}
     function line(points,c,width){k.beginPath();points.forEach(([x,y],i)=>k[i?'lineTo':'moveTo'](x,y));k.lineJoin=k.lineCap='round';k.strokeStyle=c;k.lineWidth=width;k.stroke();}
-    const p=phase%1,tail=23*(smooth(p*2-1)-p),nose=23*(smooth(p*2)-p);
-    const stretch=(nose-tail)/23,arch=12*(1-stretch);
-    const work=job==='forge'?Math.pow((1+Math.sin(time*5))/2,3):job==='lookout'?Math.sin(time*1.4)*.4:job?.length?Math.sin(time*2)*.25:0;
-    const greet=Math.sin(reaction*Math.PI),spring=pose===0?greet*10:0;
-    const hx=88+nose+work*3,hy=57-arch*.22+work*5+Math.sin(time*2)*.8-(pose===1?greet*5:0);
-    oval(62,92,42-stretch*2,4,'#2e394237');k.translate(0,-spring);
-    // Each segment follows its neighbours. The trailing and leading contacts alternate anchoring.
-    for(let i=0;i<13;i++){
-      const u=i/12,x=17+71*u+tail*(1-u)+nose*u;
-      const y=86-29*u**4-arch*Math.sin(Math.PI*u)+work*4*u**4;
-      const r=4+8*Math.sin(u*Math.PI*.64);
-      const fill=k.createLinearGradient(0,y-r,0,y+r);fill.addColorStop(0,'#ffe7c5');fill.addColorStop(.30,color);fill.addColorStop(.88,shade);fill.addColorStop(1,'#563f51');
-      oval(x,y,r*.88,r,fill,-.18);oval(x-1,y-r*.62,r*.37,1.1,'#fff7dc80');
+    const walking=moving&&!job&&pose<0;
+    const swing=walking?Math.sin(phase*tau):0;
+    const work=job==='forge'?(1+Math.sin(time*3.6))*.5:job?(1+Math.sin(time*1.65))*.5:0;
+    const greet=Math.sin(reaction*Math.PI),spring=pose===0?greet*8:0;
+    const bob=walking?2*Math.abs(swing):.55*Math.sin(time*1.7);
+    const hx=65+2*swing+3*work,hy=44-bob+3*work-(pose===1?greet*4:0);
+    oval(62,94,17,3,'#28374640');k.translate(0,-spring);
+    function leg(side){
+      const angle=phase*tau+(side<0?Math.PI:0),lift=walking?Math.max(0,Math.cos(angle))*5:0;
+      const foot=62+side*4+(walking?Math.sin(angle)*8:0),ground=92-lift;
+      line([[61+side*3,76-bob],[62+side*4+(foot-62)*.55,84-lift*.7],[foot,ground-2]],side<0?shade:color,5);
+      oval(foot+2,ground,6.3,3.3,side<0?'#3f3946':'#665044');
+      line([[foot-2,ground+2],[foot+6,ground+2]],'#c5aa81',1.3);
     }
+    leg(-1);leg(1);
+    const belly=k.createLinearGradient(49,0,77,0);belly.addColorStop(0,shade);belly.addColorStop(.42,color);belly.addColorStop(.7,'#ffe0b9');belly.addColorStop(1,shade);
+    for(let i=0;i<7;i++){const u=i/6;oval(59+5*u+2*swing*u+work*2*u,77-bob-23*u,9+3*Math.sin(u*Math.PI),7,belly);}
+    const handX=job?79+work*5:68-swing*7,handY=job?61-work*5:69-bob;
+    line([[64,60-bob],[67,65-bob],[handX,handY]],shade,4.4);oval(handX,handY,3,3.5,color);
     k.save();k.translate(hx,hy);k.rotate(work*.13+(pose===3?greet*Math.sin(time*16)*.18:0));
     const fill=k.createRadialGradient(-6,-9,2,2,2,22);fill.addColorStop(0,'#ffe5c6');fill.addColorStop(.48,color);fill.addColorStop(1,shade);
     oval(0,0,18,17,fill,-.16);
@@ -46,9 +51,11 @@
       else if(hat==='cross'){line([[-3,-17],[-3,-11]],'#db6a65',2);line([[-6,-14],[0,-14]],'#db6a65',2);}
       else{line([[-8,-15],[1,-17],[10,-15]],'#ffdda2',1.5);}
     }
-    if(job==='forge'){line([[1,15],[14,8-work*11]],'#7e563f',3);line([[10,6-work*11],[18,11-work*11]],'#b8cee0',4);}
-    if(job==='lookout')line([[10,1],[23,-4]],'#a98246',4);
-    if(job==='dock'||job==='mill'||job==='market'){k.fillStyle=job==='mill'?'#e7bf74':'#b67d52';k.fillRect(-28,7,13,11);line([[-28,8],[-16,17]],'#f4d797',1.5);}
+    if(job==='forge'){line([[12,17],[18,8-work*16]],'#78533e',3);line([[13,7-work*16],[23,10-work*16]],'#b7d6df',5);}
+    if(job==='lookout'){line([[8,1],[25,-3-work*3]],'#795d43',5);oval(25,-3-work*3,2,4,'#a0dfea');}
+    if(job==='market'){oval(19,15-work*7,5,5,'#ef896f');line([[19,11-work*7],[21,8-work*7]],'#568560',2);k.fillStyle='#be945b';k.fillRect(12,22,16,7);}
+    if(job==='mill'){oval(17,20-work*4,8,9,'#d4ae66');line([[13,13-work*4],[21,13-work*4]],'#755039',2);}
+    if(job==='dock'){k.fillStyle='#ac7749';k.fillRect(10,17-work*4,17,13);line([[11,18-work*4],[25,28-work*4]],'#ecca89',2);}
     if(level>0||pose===2){const a=time*2;for(let i=0;i<3;i++){const x=Math.cos(a+i*2.1)*23,y=Math.sin(a+i*2.1)*9-10;line([[x-2,y],[x+2,y]],'#ffeabc',1.4);line([[x,y-2],[x,y+2]],'#ffeabc',1.4);}}
     k.restore();
   }

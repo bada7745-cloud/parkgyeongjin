@@ -9,7 +9,7 @@
     {id:'mill',name:'새싹 풍차',icon:'🌾',task:'곡식 나르는 중',sign:[.759,.269],door:[.727,.335],road:[[.71,.363],[.635,.392],[.612,.45],[.565,.511]],menu:'partyEntry'},
     {id:'dock',name:'산호 선착장',icon:'⚓',task:'보급 상자 옮기는 중',sign:[.703,.506],door:[.647,.541],road:[[.62,.53],[.594,.492],[.564,.52]],menu:'outpostEntry'}
   ];
-  const visitTime = 15, workStart = 11;
+  const visitTime = 37, workStart = 26;
   const plaza = [.491,.539];
   const app=document.getElementById('app');
   const signs=document.createElement('div');
@@ -50,7 +50,7 @@
       activity.hidden=true;
       slot.append(art,label,activity);
       crew.append(slot);
-      const w={slot,art,activity,hero,index,clock:4+index*.53,phase:index*.19,level:wallet.heroLevels?.[id]||0,pose:-1,age:2,lastX:null,activityKey:null};
+      const w={slot,art,activity,hero,index,clock:(7+index*8.3)%visitTime,phase:index*.19,level:wallet.heroLevels?.[id]||0,pose:-1,age:2,lastX:null,activityKey:null};
       slot.onclick=()=>{w.pose=(w.pose+1+Math.floor(Math.random()*3))%4;w.age=0;slot.dataset.pose=String(w.pose);window.dispatchEvent(new CustomEvent('pc:hero-interact',{detail:w.pose}));};
       return w;
     });
@@ -70,7 +70,7 @@
     for (const w of walkers) {
       if(!w.slot.isConnected)continue;
       w.age+=dt;
-      if(w.age>=1.3){delete w.slot.dataset.pose;w.clock+=dt;}
+      if(w.age>=1.3){delete w.slot.dataset.pose;if(!reduce.matches)w.clock+=dt;}
       const cycle=w.clock;
       const shift=Math.floor(cycle/visitTime);
       const building=buildings[(shift+w.index)%buildings.length];
@@ -78,16 +78,18 @@
       const elapsed=reduce.matches?workStart:cycle%visitTime;
       const working=elapsed>=workStart;
       const route=[previous.door,...previous.road,plaza,...[...building.road].reverse(),building.door];
-      const part=Math.min(route.length-2,Math.floor(elapsed/workStart*(route.length-1)));
-      const here=route[part];
-      const next=route[part+1];
-      const t=working?1:elapsed/workStart*(route.length-1)-part;
+      const lengths=route.slice(1).map((point,i)=>Math.hypot((point[0]-route[i][0])*stage.width,(point[1]-route[i][1])*stage.height));
+      const progress=Math.min(1,elapsed/workStart);
+      const eased=progress<.1?progress*progress/.18:progress>.9?1-(1-progress)**2/.18:(progress-.05)/.9;
+      let distance=eased*lengths.reduce((sum,n)=>sum+n,0),part=0;
+      while(part<lengths.length-1&&distance>lengths[part])distance-=lengths[part++];
+      const here=route[part],next=route[part+1],t=working?1:Math.min(1,distance/(lengths[part]||1));
       const lane=(Math.floor(w.index/buildings.length)%4-1.5)*.019;
       const x=here[0]+(next[0]-here[0])*t+lane, y=here[1]+(next[1]-here[1])*t+(w.index%3-1)*.012;
       const xx=x*stage.width,yy=y*stage.height;
       if(w.lastX!=null&&!reduce.matches)w.phase+=Math.hypot(xx-w.lastX,yy-w.lastY)*128/(23*Math.max(24,w.slot.offsetWidth)*1.12);
       w.lastX=xx;w.lastY=yy;
-      VillageGait.draw(w.art,w.hero,w.phase,reduce.matches?1:now/1000+w.index,working?building.id:'',w.age<1.3?w.pose:-1,reduce.matches?0:Math.min(1,w.age/1.3),w.level);
+      VillageGait.draw(w.art,w.hero,w.phase,reduce.matches?1:now/1000+w.index,working?building.id:'',w.age<1.3?w.pose:-1,reduce.matches?0:Math.min(1,w.age/1.3),w.level,!reduce.matches&&!working);
       position(w.slot,x,y);
       w.slot.style.zIndex=String(Math.round(y*100));
       w.art.style.setProperty('--camp-facing',next[0]>=here[0]?'1':'-1');

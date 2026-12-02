@@ -42,13 +42,13 @@
   window.PCPierMotion=(dt,reduced)=>{
     if(!guest||walker.hidden)return;
     if(!reduced)travel+=dt;
-    if(travel>=16){travel%=16;showWalker(true);}
-    const back=travel>=8,p=(travel%8)/8;
-    const u=Math.min(1,p/.83),fraction=back?1-u:u;
+    if(travel>=32){travel%=32;showWalker(true);}
+    const back=travel>=16,p=(travel%16)/16;
+    const u=Math.min(1,p/.68),fraction=back?1-u:u;
     const x=fraction*walker.parentElement.clientWidth*.09;
     if(oldX!==null)stride+=Math.abs(x-oldX)*128/(23*Math.max(24,walker.offsetWidth));
     oldX=x;walker.style.transform='translate('+x+'px,'+(-fraction*walker.parentElement.clientHeight*.026)+'px)';
-    figure.style.transform=back?'scaleX(-1)':'none';VillageGait.draw(figure,guest,stride,reduced?1:travel);
+    figure.style.transform=back?'scaleX(-1)':'none';VillageGait.draw(figure,guest,stride,reduced?1:travel,p>=.68?'dock':'',-1,0,0,!reduced&&p<.68);
   };
   function showWalker(advance){
     const ready=residents.map((_,i)=>i).filter(i=>returned[i*5+1]);walker.hidden=!ready.length;
